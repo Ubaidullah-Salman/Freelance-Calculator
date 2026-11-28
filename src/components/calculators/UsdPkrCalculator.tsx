@@ -94,10 +94,14 @@ export default function UsdPkrCalculator() {
       {/* Inputs Column */}
       <div className="space-y-6 md:pr-8">
         <div>
-          <label className="block text-xs font-medium uppercase tracking-wider text-stone-500 mb-2">
+          <label
+            htmlFor="usd-target-currency"
+            className="block text-xs font-medium uppercase tracking-wider text-stone-600 mb-2"
+          >
             Target Currency
           </label>
           <select
+            id="usd-target-currency"
             value={targetCurrency}
             onChange={(e) =>
               handleCurrencyChange(e.target.value as TargetCurrencyCode)

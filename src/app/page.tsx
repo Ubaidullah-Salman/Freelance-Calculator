@@ -403,7 +403,7 @@ export default function HomePage() {
           </div>
 
           <div className="rounded-lg bg-stone-50 p-4 border border-stone-100">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-bold text-white">
               3
             </span>
             <h3 className="mt-2 text-sm font-semibold text-stone-900">

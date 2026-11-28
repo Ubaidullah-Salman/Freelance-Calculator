@@ -206,7 +206,7 @@ export default function TaxCalculator() {
                   />
                   <span>{yr.label}</span>
                 </div>
-                <span className="mt-1 text-[11px] text-stone-500">{yr.sub}</span>
+                <span className="mt-1 text-[11px] text-stone-600">{yr.sub}</span>
               </label>
             ))}
           </div>
@@ -254,7 +254,7 @@ export default function TaxCalculator() {
                 />
                 <div>
                   <p className="font-medium text-stone-900">{cat.label}</p>
-                  <p className="mt-0.5 text-[11px] text-stone-500">{cat.desc}</p>
+                  <p className="mt-0.5 text-[11px] text-stone-600">{cat.desc}</p>
                 </div>
               </label>
             ))}
@@ -299,7 +299,7 @@ export default function TaxCalculator() {
                   />
                   <span>{st.label}</span>
                 </div>
-                <span className="mt-1 text-[11px] text-stone-500">{st.desc}</span>
+                <span className="mt-1 text-[11px] text-stone-600">{st.desc}</span>
               </label>
             ))}
           </div>
@@ -393,13 +393,13 @@ export default function TaxCalculator() {
               <p className="mt-2 text-stone-600 leading-relaxed">
                 {result.ruleExplanation}
               </p>
-              <div className="mt-3 border-t border-stone-100 pt-2 text-[11px] text-stone-400">
+              <div className="mt-3 border-t border-stone-100 pt-2 text-[11px] text-stone-600">
                 Statutory reference: {result.sectionReference}, Income Tax Ordinance 2001 (Rate Card Tax Year {result.taxYear}).
               </div>
             </div>
           </div>
         ) : (
-          <div className="flex h-full min-h-[140px] items-center text-sm text-stone-400">
+          <div className="flex h-full min-h-[140px] items-center text-sm text-stone-600">
             Enter your gross export proceeds on the left to see the official withholding tax breakdown.
           </div>
         )}

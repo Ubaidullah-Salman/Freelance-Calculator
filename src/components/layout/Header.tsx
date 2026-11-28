@@ -92,11 +92,11 @@ export default function Header() {
         <Link
           href="/"
           className="group flex items-center gap-2.5"
-          aria-label="FreelanceCalc Home"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-white shadow-xs transition-transform group-hover:scale-105">
             <svg
+              aria-hidden="true"
               className="h-4.5 w-4.5 text-emerald-400"
               viewBox="0 0 24 24"
               fill="none"
@@ -126,7 +126,7 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 lg:flex">
-          <ul className="flex items-center gap-1 rounded-full bg-stone-100/80 p-1 border border-stone-200/60" role="list">
+          <ul className="flex items-center gap-1 rounded-full bg-stone-100/80 p-1 border border-stone-200/60">
             {NAV_LINKS.map(({ href, label }) => {
               const isActive = pathname === href;
               return (
@@ -187,7 +187,7 @@ export default function Header() {
             <span>Tools &amp; Guides</span>
             <span className="text-emerald-700 font-semibold">100% Free</span>
           </div>
-          <ul className="space-y-1.5" role="list">
+          <ul className="space-y-1.5">
             {NAV_LINKS.map(({ href, label, tag, icon }) => {
               const isActive = pathname === href;
               return (
@@ -222,7 +222,7 @@ export default function Header() {
 
           <div className="mt-3 pt-3 border-t border-stone-100">
             <p className="mb-2 px-1 text-[11px] font-medium text-stone-500 uppercase tracking-wider">Company & Legal</p>
-            <ul className="space-y-1" role="list">
+            <ul className="space-y-1">
               {[
                 { href: "/about/", label: "About Us" },
                 { href: "/contact/", label: "Contact Us" },

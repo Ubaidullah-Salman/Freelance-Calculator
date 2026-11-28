@@ -9,7 +9,15 @@ import RelatedLinks from "@/components/ui/RelatedLinks";
 
 const TimeCardProvider = dynamic(
   () => import("@/components/time-card/TimeCardPageClient").then((m) => m.TimeCardProviderWrapper),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start" aria-hidden="true">
+        <div className="min-h-[680px] rounded-xl border border-stone-200 bg-white p-6 animate-pulse" />
+        <div className="min-h-[680px] rounded-xl border border-stone-200 bg-white p-6 animate-pulse" />
+      </div>
+    ),
+  }
 );
 
 const TimeCardEditorWrapper = dynamic(

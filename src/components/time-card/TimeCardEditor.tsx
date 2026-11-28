@@ -422,9 +422,9 @@ export function TimeCardEditor({
       {/* Work Sessions List */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-bold text-stone-900">
+          <h3 className="text-sm font-bold text-stone-900">
             Work Sessions ({timeCardData.sessions.length})
-          </label>
+          </h3>
           <span className="text-xs text-stone-500">
             Net Worked: <strong className="text-emerald-700 font-semibold">{calculatedPreview.netWorkedHours.toFixed(2)} hrs</strong> ({formatMinutes(calculatedPreview.totalWorkedMinutes)})
           </span>
@@ -466,10 +466,14 @@ export function TimeCardEditor({
               {/* Time Inputs Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-stone-600 mb-1">
+                  <label
+                    htmlFor={`tc-session-date-${session.id}`}
+                    className="block text-[11px] font-medium text-stone-600 mb-1"
+                  >
                     Date
                   </label>
                   <input
+                    id={`tc-session-date-${session.id}`}
                     type="date"
                     value={session.date}
                     onChange={(e) =>
@@ -480,10 +484,14 @@ export function TimeCardEditor({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-stone-600 mb-1">
+                  <label
+                    htmlFor={`tc-session-start-${session.id}`}
+                    className="block text-[11px] font-medium text-stone-600 mb-1"
+                  >
                     Start Time
                   </label>
                   <input
+                    id={`tc-session-start-${session.id}`}
                     type="time"
                     value={session.startTime}
                     onChange={(e) =>
@@ -494,10 +502,14 @@ export function TimeCardEditor({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-stone-600 mb-1">
+                  <label
+                    htmlFor={`tc-session-end-${session.id}`}
+                    className="block text-[11px] font-medium text-stone-600 mb-1"
+                  >
                     End Time
                   </label>
                   <input
+                    id={`tc-session-end-${session.id}`}
                     type="time"
                     value={session.endTime}
                     onChange={(e) =>
@@ -508,10 +520,14 @@ export function TimeCardEditor({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-stone-600 mb-1">
+                  <label
+                    htmlFor={`tc-session-break-${session.id}`}
+                    className="block text-[11px] font-medium text-stone-600 mb-1"
+                  >
                     Unpaid Break (mins)
                   </label>
                   <input
+                    id={`tc-session-break-${session.id}`}
                     type="number"
                     value={session.unpaidBreakMins === 0 ? "" : session.unpaidBreakMins}
                     onChange={(e) =>
@@ -532,12 +548,13 @@ export function TimeCardEditor({
                 <div className="flex-1">
                   <input
                     type="text"
+                    aria-label={`Session ${index + 1} task or notes`}
                     value={session.comment || ""}
                     onChange={(e) =>
                       handleUpdateSession(index, { comment: e.target.value })
                     }
                     placeholder="Task or notes (optional, e.g., UI Refactor, Client Meeting)"
-                    className="w-full rounded border border-stone-200 bg-stone-50/50 px-2.5 py-1 text-xs text-stone-700 placeholder:text-stone-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                    className="w-full rounded border border-stone-200 bg-stone-50/50 px-2.5 py-1 text-xs text-stone-700 placeholder:text-stone-500 focus:border-emerald-500 focus:bg-white focus:outline-none"
                   />
                 </div>
 

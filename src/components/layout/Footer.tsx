@@ -83,7 +83,7 @@ export default function Footer() {
               <p className="font-semibold text-stone-900 text-[11px] uppercase tracking-wider mb-2.5">
                 Calculators
               </p>
-              <ul className="space-y-1.5" role="list">
+              <ul className="space-y-1.5">
                 {TOOL_LINKS.map(({ href, label }) => (
                   <li key={href}>
                     <Link
@@ -101,7 +101,7 @@ export default function Footer() {
               <p className="font-semibold text-stone-900 text-[11px] uppercase tracking-wider mb-2.5">
                 Guides
               </p>
-              <ul className="space-y-1.5" role="list">
+              <ul className="space-y-1.5">
                 {GUIDE_LINKS.map(({ href, label }) => (
                   <li key={href}>
                     <Link
@@ -119,7 +119,7 @@ export default function Footer() {
               <p className="font-semibold text-stone-900 text-[11px] uppercase tracking-wider mb-2.5">
                 Company & Legal
               </p>
-              <ul className="space-y-1.5" role="list">
+              <ul className="space-y-1.5">
                 {LEGAL_LINKS.map(({ href, label }) => (
                   <li key={href}>
                     <Link

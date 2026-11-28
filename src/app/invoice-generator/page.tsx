@@ -9,7 +9,15 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.
 
 const InvoiceProvider = dynamic(
   () => import("@/components/invoice/InvoicePageClient").then((m) => m.InvoiceProvider),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start" aria-hidden="true">
+        <div className="min-h-[680px] rounded-xl border border-stone-200 bg-white p-6 animate-pulse" />
+        <div className="min-h-[680px] rounded-xl border border-stone-200 bg-white p-6 animate-pulse" />
+      </div>
+    ),
+  }
 );
 
 const InvoiceEditorWrapper = dynamic(

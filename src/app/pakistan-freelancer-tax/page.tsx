@@ -192,7 +192,7 @@ export default function PakistanTaxPage() {
       >
         <h2
           id="rate-card-table-heading"
-          className="text-xs font-medium uppercase tracking-wider text-stone-400"
+          className="text-xs font-medium uppercase tracking-wider text-stone-600"
         >
           FBR Section 154A Withholding Tax Rate Card
         </h2>

@@ -154,7 +154,7 @@ export default function UpworkCalculator() {
                     />
                     <span className="font-medium">{preset.label}</span>
                   </div>
-                  <span className="text-xs text-stone-400">{preset.note}</span>
+                  <span className="text-xs text-stone-600">{preset.note}</span>
                 </label>
               );
             })}
@@ -247,10 +247,14 @@ export default function UpworkCalculator() {
           {showCurrency && (
             <div className="mt-3 space-y-3">
               <div>
-                <label className="block text-xs font-medium text-stone-700 mb-1">
+                <label
+                  htmlFor="upwork-target-currency"
+                  className="block text-xs font-medium text-stone-700 mb-1"
+                >
                   Destination currency
                 </label>
                 <select
+                  id="upwork-target-currency"
                   value={targetCurrency}
                   onChange={(e) =>
                     handleCurrencyChange(e.target.value as TargetCurrencyCode)
@@ -331,7 +335,7 @@ export default function UpworkCalculator() {
             copySummary={copyText}
           />
         ) : (
-          <div className="flex h-full min-h-[140px] items-center text-sm text-stone-400">
+          <div className="flex h-full min-h-[140px] items-center text-sm text-stone-600">
             Enter an amount on the left to see your estimated payout.
           </div>
         )}

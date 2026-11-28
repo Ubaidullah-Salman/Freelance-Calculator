@@ -2,40 +2,24 @@
 
 import { useState, useEffect, useCallback, createContext, useContext } from "react";
 import { useSearchParams } from "next/navigation";
-import dynamic from "next/dynamic";
 import { TimeCardData, defaultTimeCardData } from "./types";
 import { saveTimeCardToLocalStorage, loadTimeCardFromLocalStorage } from "./utils";
 import { calculateTimeCard } from "./utils";
-import { FeatureCard } from "./FeatureCard";
-
-// Dynamically import heavy components to improve initial load time
-const TimeCardEditor = dynamic(
-  () => import("./TimeCardEditor").then(mod => mod.TimeCardEditor),
-  { ssr: false }
-);
-
-const TimeCardPreview = dynamic(
-  () => import("./TimeCardPreview").then(mod => mod.TimeCardPreview),
-  { ssr: false }
-);
+import { TimeCardEditor } from "./TimeCardEditor";
+import { TimeCardPreview } from "./TimeCardPreview";
 
 // Custom hook for time card state management
 function useTimeCardState() {
-  const [timeCardData, setTimeCardData] = useState<TimeCardData>(defaultTimeCardData);
+  const [timeCardData, setTimeCardData] = useState<TimeCardData>(
+    () => loadTimeCardFromLocalStorage() ?? defaultTimeCardData
+  );
   const searchParams = useSearchParams();
 
-  // Load data from localStorage on mount
   useEffect(() => {
-    const savedData = loadTimeCardFromLocalStorage();
-    if (savedData) {
-      setTimeCardData(savedData);
-    }
-
     // Load data from URL parameters if provided
     const sessionId = searchParams.get("session");
     if (sessionId) {
       // TODO: Implement session loading from API if needed
-      console.log("Loading session:", sessionId);
     }
   }, [searchParams]);
 
@@ -80,9 +64,11 @@ export function TimeCardProviderWrapper({ children }: { children: React.ReactNod
 }
 
 // Context for time card data
-const TimeCardContext = createContext<ReturnType<typeof useTimeCardState> & {
+type TimeCardContextValue = ReturnType<typeof useTimeCardState> & {
   calculatedPreview: ReturnType<typeof calculateTimeCard>;
-}>({} as any);
+};
+
+const TimeCardContext = createContext<TimeCardContextValue | null>(null);
 
 // Editor wrapper component
 export function TimeCardEditorWrapper() {
