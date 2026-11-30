@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const contentUpdated = new Date("2026-11-30T00:00:00Z");
-  const legalUpdated = new Date("2026-11-30T00:00:00Z");
+  const contentUpdated = new Date("2026-11-26T00:00:00Z");
+  const legalUpdated = new Date("2026-11-26T00:00:00Z");
 
   return [
     {
@@ -14,40 +14,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/pakistan-freelancer-take-home/`,
-      lastModified: contentUpdated,
-      changeFrequency: "weekly",
-      priority: 0.98,
-    },
-    {
-      url: `${SITE_URL}/upwork-to-payoneer-pkr/`,
-      lastModified: contentUpdated,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/fiverr-to-bank-pkr/`,
-      lastModified: contentUpdated,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/payoneer-withdrawal-fees-pakistan/`,
-      lastModified: contentUpdated,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
       url: `${SITE_URL}/invoice-generator/`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
-      priority: 0.75,
+      priority: 0.95,
     },
     {
       url: `${SITE_URL}/time-card-calculator/`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
-      priority: 0.75,
+      priority: 0.95,
     },
     {
       url: `${SITE_URL}/upwork-fee-calculator/`,
@@ -129,12 +105,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/terms/`,
-      lastModified: legalUpdated,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/disclaimer/`,
       lastModified: legalUpdated,
       changeFrequency: "yearly",
       priority: 0.3,

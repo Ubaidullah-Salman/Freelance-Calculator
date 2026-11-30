@@ -10,8 +10,6 @@
  *   - Platform withdrawal channels (Payoneer, Wise, direct wire) apply distinct spreads.
  */
 
-import { FX_EXAMPLE } from "./rates-config";
-
 export type EarningsFrequency = "daily" | "weekly" | "monthly";
 
 export type TargetCurrencyCode =
@@ -42,7 +40,7 @@ export const GLOBAL_FREELANCE_CURRENCIES: Record<
     name: "Pakistani Rupee",
     symbol: "PKR",
     flag: "🇵🇰",
-    defaultRate: FX_EXAMPLE.pkrPerUsd,
+    defaultRate: 278.5,
   },
   INR: {
     code: "INR",

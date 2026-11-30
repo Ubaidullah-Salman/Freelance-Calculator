@@ -27,10 +27,8 @@
  *    - Assessed under standard progressive individual income tax slabs (First Schedule).
  */
 
-import { TAX_RULES } from "./rates-config";
-
 export type TaxYear = "2027" | "2026";
-export type IncomeCategory = "it_export" | "other_export" | "social_media_creator" | "domestic_services";
+export type IncomeCategory = "it_export" | "other_export" | "domestic_services";
 export type FilerStatus = "active" | "inactive";
 export type PsebRegistration = "registered" | "not_registered";
 
@@ -40,13 +38,12 @@ export interface WithholdingTaxResult {
   filerStatus: FilerStatus;
   psebRegistration: PsebRegistration;
   grossAmountPkr: number;
-  applicableRate: number; // e.g. 0.25, 1.0, 2.0, 5.0
+  applicableRate: number; // e.g. 0.25, 1.0, 2.0
   estimatedWithholdingPkr: number;
   netAfterWithholdingPkr: number;
-  taxRegimeType: string;
+  taxRegimeType: "Final Tax" | "Minimum / Adjustable Tax" | "Adjustable Withholding";
   sectionReference: string;
   ruleExplanation: string;
-  pendingVerification?: boolean;
   usdAmount?: number;
   exchangeRate?: number;
 }
@@ -75,69 +72,54 @@ export function calculatePakistanWithholdingTax(params: {
     throw new Error("grossAmountPkr must be non-negative");
   }
 
-  let applicableRate: number = TAX_RULES.it_export_no_pseb.rate;
-  let taxRegimeType: string = TAX_RULES.it_export_no_pseb.regime;
-  let sectionReference: string = "Section 154A";
+  let applicableRate = 1.0;
+  let taxRegimeType: WithholdingTaxResult["taxRegimeType"] = "Minimum / Adjustable Tax";
+  let sectionReference = "Section 154A";
   let ruleExplanation = "";
-  let pendingVerification = false;
 
   if (incomeCategory === "it_export") {
     if (filerStatus === "active") {
       if (psebRegistration === "registered") {
-        const rule = TAX_RULES.it_export_pseb;
-        applicableRate = rule.rate;
-        taxRegimeType = rule.regime;
-        sectionReference = rule.section;
+        applicableRate = 0.25;
+        taxRegimeType = "Final Tax";
+        sectionReference = "Section 154A(1)(a) & 154A(2)";
         ruleExplanation =
-          "0.25% concessionary rate for active IT/ITES exporters registered with PSEB with required returns filed and proceeds received via banking channels. Treated as Final Tax liability.";
+          "0.25% concessionary rate for active IT/ITES exporters registered with PSEB with required returns filed. Deducted at source by bank upon realization of export proceeds, treated as Final Tax liability.";
       } else {
-        const rule = TAX_RULES.it_export_no_pseb;
-        applicableRate = rule.rate;
-        taxRegimeType = rule.regime;
-        sectionReference = rule.section;
+        applicableRate = 1.0;
+        taxRegimeType = "Minimum / Adjustable Tax";
+        sectionReference = "Section 154A(1)(a)";
         ruleExplanation =
           "1.00% standard rate for IT/ITES exporters on ATL without active PSEB registration. Deducted at source upon realization of foreign exchange proceeds.";
       }
     } else {
-      const rule = TAX_RULES.non_filer;
-      applicableRate = rule.rate;
-      taxRegimeType = rule.regime;
-      sectionReference = rule.section;
+      applicableRate = 2.0;
+      taxRegimeType = "Adjustable Withholding";
+      sectionReference = "Section 154A read with Tenth Schedule";
       ruleExplanation =
         "2.00% (100% increased rate under Tenth Schedule) for inactive/non-filers on IT export proceeds. Tax deducted at source is adjustable against final return.";
     }
   } else if (incomeCategory === "other_export") {
     if (filerStatus === "active") {
-      const rule = TAX_RULES.other_export;
-      applicableRate = rule.rate;
-      taxRegimeType = rule.regime;
-      sectionReference = rule.section;
+      applicableRate = 1.0;
+      taxRegimeType = "Minimum / Adjustable Tax";
+      sectionReference = "Section 154A(1)(b)";
       ruleExplanation =
         "1.00% withholding rate on realization of foreign exchange proceeds from other export services for taxpayers on Active Taxpayer List (ATL).";
     } else {
-      const rule = TAX_RULES.non_filer;
-      applicableRate = rule.rate;
-      taxRegimeType = rule.regime;
-      sectionReference = rule.section;
+      applicableRate = 2.0;
+      taxRegimeType = "Adjustable Withholding";
+      sectionReference = "Section 154A read with Tenth Schedule";
       ruleExplanation =
         "2.00% (100% increased rate under Tenth Schedule) for inactive/non-filers on other service export proceeds.";
     }
-  } else if (incomeCategory === "social_media_creator") {
-    const rule = TAX_RULES.social_media_creator;
-    applicableRate = rule.rate;
-    taxRegimeType = rule.regime;
-    sectionReference = rule.section;
-    pendingVerification = Boolean(rule.pendingVerification);
-    ruleExplanation =
-      "5.00% withholding tax on foreign remittances received by social media influencers / content creators under Section 154B (Finance Bill 2026 — pending verification of enacted form). Outside the 0.25% IT export regime.";
   } else {
     // Domestic services: baseline indicative withholding or flat minimum
-    const rule = TAX_RULES.domestic_individual;
-    applicableRate = filerStatus === "active" ? rule.rate : rule.rate * 2;
-    taxRegimeType = rule.regime;
-    sectionReference = rule.section;
+    applicableRate = filerStatus === "active" ? 10.0 : 20.0;
+    taxRegimeType = "Adjustable Withholding";
+    sectionReference = "Section 153(1)(b)";
     ruleExplanation =
-      "Domestic service income is subject to Section 153 withholding (10% active / 20% non-filer) and annual progressive slab assessment (First Schedule).";
+      "Domestic service income is subject to Section 153 withholding and annual progressive slab assessment (First Schedule).";
   }
 
   const estimatedWithholdingPkr = (grossAmountPkr * applicableRate) / 100;
@@ -155,7 +137,6 @@ export function calculatePakistanWithholdingTax(params: {
     taxRegimeType,
     sectionReference,
     ruleExplanation,
-    pendingVerification,
     usdAmount,
     exchangeRate,
   };

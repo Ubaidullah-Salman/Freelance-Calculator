@@ -6,7 +6,6 @@ import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
-import { RATES_LAST_VERIFIED } from "@/lib/rates-config";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
 
@@ -58,7 +57,7 @@ export default function FiverrPage() {
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <WebApplicationSchema
         name="Fiverr Fee Calculator"
-        description="Estimate seller take-home pay after Fiverr's 20% commission across orders, extras, tips, and withdrawal methods."
+        description="Calculate exact seller take-home pay after Fiverr's 20% commission across orders, extras, tips, and withdrawal methods."
         url={`${SITE_URL}/fiverr-fee-calculator/`}
       />
 
@@ -76,30 +75,13 @@ export default function FiverrPage() {
           Fiverr Fee Calculator
         </h1>
         <p className="mt-1.5 text-sm text-stone-600 sm:text-base leading-relaxed">
-          Estimate your net revenue after Fiverr&apos;s 20% platform commission and payment withdrawal fees.
+          See your exact net revenue after Fiverr&apos;s 20% platform commission and payment withdrawal fees.
         </p>
       </header>
 
       {/* Main Calculator */}
       <div className="rounded-lg border border-stone-200 bg-white p-5 sm:p-7">
         <FiverrCalculator />
-      </div>
-
-      {/* Rates badge + take-home CTA */}
-      <p className="mt-2 text-xs text-stone-400 text-right">
-        Rates last verified: {RATES_LAST_VERIFIED} · Estimates only
-      </p>
-      <div className="mt-4 rounded-lg border border-green-200 bg-green-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold text-green-900">Want the full picture?</p>
-          <p className="text-xs text-green-700 mt-0.5">Chain Fiverr fee → bank wire → FX → FBR tax → Net PKR in one calculator.</p>
-        </div>
-        <Link
-          href="/pakistan-freelancer-take-home/"
-          className="shrink-0 rounded-md bg-green-700 px-4 py-2 text-xs font-semibold text-white hover:bg-green-800 transition-colors"
-        >
-          Take-Home Calculator →
-        </Link>
       </div>
 
       {/* Helpful Resource / Affiliate Callout */}
