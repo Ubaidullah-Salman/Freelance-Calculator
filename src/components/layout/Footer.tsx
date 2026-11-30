@@ -1,12 +1,12 @@
 import Link from "next/link";
 
 const TOOL_LINKS = [
-  { href: "/upwork-fee-calculator", label: "Upwork Fees" },
-  { href: "/fiverr-fee-calculator", label: "Fiverr Fees" },
-  { href: "/usd-to-pkr-calculator", label: "Currency Converter" },
-  { href: "/pakistan-freelancer-tax", label: "Pakistan Tax" },
-  { href: "/time-card-calculator", label: "Time Card Calculator" },
-  { href: "/invoice-generator", label: "Invoice Generator" },
+  { href: "/upwork-fee-calculator/", label: "Upwork Fees" },
+  { href: "/fiverr-fee-calculator/", label: "Fiverr Fees" },
+  { href: "/usd-to-pkr-calculator/", label: "Currency Converter" },
+  { href: "/pakistan-freelancer-tax/", label: "Pakistan Tax" },
+  { href: "/time-card-calculator/", label: "Time Card Calculator" },
+  { href: "/invoice-generator/", label: "Invoice Generator" },
 ];
 
 const GUIDE_LINKS = [
@@ -19,10 +19,11 @@ const GUIDE_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact Us" },
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
+  { href: "/about/", label: "About Us" },
+  { href: "/contact/", label: "Contact Us" },
+  { href: "/disclaimer/", label: "Disclaimer" },
+  { href: "/privacy-policy/", label: "Privacy Policy" },
+  { href: "/terms/", label: "Terms & Conditions" },
 ];
 
 export default function Footer() {

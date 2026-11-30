@@ -157,10 +157,10 @@ export default function GuidesIndex() {
         <h2 className="text-sm font-bold text-stone-900 mb-4">Quick Calculators</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            { href: "/upwork-fee-calculator", title: "Upwork Fee Calculator", desc: "Instant take-home from any Upwork contract." },
-            { href: "/fiverr-fee-calculator", title: "Fiverr Fee Calculator", desc: "Calculate net earnings after Fiverr's 20% cut." },
-            { href: "/usd-to-pkr-calculator", title: "Currency Converter", desc: "USD to PKR, INR, PHP and more at your bank rate." },
-            { href: "/pakistan-freelancer-tax", title: "Pakistan Tax Calculator", desc: "FBR Section 154A withholding on remittances." },
+            { href: "/upwork-fee-calculator/", title: "Upwork Fee Calculator", desc: "Instant take-home from any Upwork contract." },
+            { href: "/fiverr-fee-calculator/", title: "Fiverr Fee Calculator", desc: "Calculate net earnings after Fiverr's 20% cut." },
+            { href: "/usd-to-pkr-calculator/", title: "Currency Converter", desc: "USD to PKR, INR, PHP and more at your bank rate." },
+            { href: "/pakistan-freelancer-tax/", title: "Pakistan Tax Calculator", desc: "FBR Section 154A withholding on remittances." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="rounded-lg border border-stone-200 bg-stone-50/70 p-3 hover:bg-white hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">{c.title} →</p>

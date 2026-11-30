@@ -137,7 +137,7 @@ export default function UsdPkrPage() {
                 </p>
               </div>
               <Link
-                href="/guides/freelancer-currency-conversion"
+                href="/guides/freelancer-currency-conversion/"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-amber-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-amber-800 transition-colors shrink-0"
               >
                 Read Currency Guide →
@@ -154,22 +154,22 @@ export default function UsdPkrPage() {
       <RelatedLinks
         links={[
           {
-            href: "/upwork-fee-calculator",
+            href: "/upwork-fee-calculator/",
             label: "Upwork Fees",
             description: "Calculate what you keep after Upwork's 0%–15% fee",
           },
           {
-            href: "/fiverr-fee-calculator",
+            href: "/fiverr-fee-calculator/",
             label: "Fiverr Fees",
             description: "Calculate net payout after Fiverr's standard 20% commission",
           },
           {
-            href: "/pakistan-freelancer-tax",
+            href: "/pakistan-freelancer-tax/",
             label: "Pakistan Tax",
             description: "Calculate export withholding tax under FBR Section 154A",
           },
           {
-            href: "/guides/freelancer-currency-conversion",
+            href: "/guides/freelancer-currency-conversion/",
             label: "Currency Conversion Guide",
             description: "Why you get less than Google's exchange rate and how to keep more earnings",
           },

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
   {
-    href: "/time-card-calculator",
+    href: "/time-card-calculator/",
     label: "Time Card",
     tag: "Track",
     icon: (
@@ -16,7 +16,7 @@ const NAV_LINKS = [
     ),
   },
   {
-    href: "/upwork-fee-calculator",
+    href: "/upwork-fee-calculator/",
     label: "Upwork",
     tag: "0%–15%",
     icon: (
@@ -26,7 +26,7 @@ const NAV_LINKS = [
     ),
   },
   {
-    href: "/fiverr-fee-calculator",
+    href: "/fiverr-fee-calculator/",
     label: "Fiverr",
     tag: "20% Flat",
     icon: (
@@ -37,7 +37,7 @@ const NAV_LINKS = [
     ),
   },
   {
-    href: "/usd-to-pkr-calculator",
+    href: "/usd-to-pkr-calculator/",
     label: "Currency",
     tag: "Global",
     icon: (
@@ -47,7 +47,7 @@ const NAV_LINKS = [
     ),
   },
   {
-    href: "/pakistan-freelancer-tax",
+    href: "/pakistan-freelancer-tax/",
     label: "Pakistan Tax",
     tag: "FBR 154A",
     icon: (
@@ -57,7 +57,7 @@ const NAV_LINKS = [
     ),
   },
   {
-    href: "/guides",
+    href: "/guides/",
     label: "Guides",
     tag: "Learn",
     icon: (
@@ -67,7 +67,7 @@ const NAV_LINKS = [
     ),
   },
   {
-    href: "/invoice-generator",
+    href: "/invoice-generator/",
     label: "Invoices",
     tag: "Free",
     icon: (

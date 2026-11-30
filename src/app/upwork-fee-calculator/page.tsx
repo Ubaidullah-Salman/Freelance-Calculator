@@ -188,7 +188,7 @@ export default function UpworkPage() {
                 </p>
               </div>
               <Link
-                href="/guides/upwork-fees-explained"
+                href="/guides/upwork-fees-explained/"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-emerald-800 transition-colors shrink-0"
               >
                 Read Upwork Guide →
@@ -205,22 +205,22 @@ export default function UpworkPage() {
       <RelatedLinks
         links={[
           {
-            href: "/fiverr-fee-calculator",
+            href: "/fiverr-fee-calculator/",
             label: "Fiverr Fees",
             description: "Calculate what you keep after Fiverr's 20% flat commission",
           },
           {
-            href: "/usd-to-pkr-calculator",
+            href: "/usd-to-pkr-calculator/",
             label: "Currency Converter",
             description: "Convert net USD earnings into local currencies (PKR, INR, PHP, EUR, GBP)",
           },
           {
-            href: "/pakistan-freelancer-tax",
+            href: "/pakistan-freelancer-tax/",
             label: "Pakistan Tax",
             description: "Calculate export withholding tax under FBR Section 154A",
           },
           {
-            href: "/guides/upwork-fees-explained",
+            href: "/guides/upwork-fees-explained/",
             label: "Upwork Fees Explained",
             description: "Complete guide to Upwork's current 0%–15% fee structure",
           },

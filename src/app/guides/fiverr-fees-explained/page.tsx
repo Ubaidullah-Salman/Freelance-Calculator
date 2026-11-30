@@ -131,7 +131,7 @@ export default function FiverrFeesGuide() {
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/guides" className="hover:text-stone-900">Guides</Link>
+        <Link href="/guides/" className="hover:text-stone-900">Guides</Link>
         <span className="mx-2">›</span>
         <span className="text-stone-900">Fiverr Fees Explained</span>
       </nav>
@@ -342,7 +342,7 @@ export default function FiverrFeesGuide() {
               Use our Fiverr Fee Calculator to instantly see your exact take-home from any Fiverr order, including combined gig + extras + tip scenarios.
             </p>
             <Link
-              href="/fiverr-fee-calculator"
+              href="/fiverr-fee-calculator/"
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 transition-colors"
             >
               Open Fiverr Fee Calculator →
@@ -350,11 +350,11 @@ export default function FiverrFeesGuide() {
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <Link href="/guides/upwork-fees-explained" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/guides/upwork-fees-explained/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Upwork Fees Explained →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">Complete guide to Upwork&apos;s current 0%–15% fee structure.</p>
             </Link>
-            <Link href="/guides/freelancer-currency-conversion" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/guides/freelancer-currency-conversion/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Currency Conversion Guide →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">How currency conversion affects your final local bank deposit.</p>
             </Link>

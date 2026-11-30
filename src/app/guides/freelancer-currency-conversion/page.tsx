@@ -131,7 +131,7 @@ export default function CurrencyConversionGuide() {
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/guides" className="hover:text-stone-900">Guides</Link>
+        <Link href="/guides/" className="hover:text-stone-900">Guides</Link>
         <span className="mx-2">›</span>
         <span className="text-stone-900">Freelancer Currency Conversion</span>
       </nav>
@@ -334,7 +334,7 @@ export default function CurrencyConversionGuide() {
               Use our Pakistan Freelancer Tax Calculator to instantly see your exact withholding tax deduction based on your earnings and filer status.
             </p>
             <Link
-              href="/pakistan-freelancer-tax"
+              href="/pakistan-freelancer-tax/"
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 transition-colors"
             >
               Open Pakistan Tax Calculator →
@@ -375,10 +375,10 @@ export default function CurrencyConversionGuide() {
           <h2 className="text-base font-bold text-stone-900 mb-3">Related Calculators & Guides</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { href: "/usd-to-pkr-calculator", title: "Currency Converter →", desc: "Convert USD earnings to PKR, INR, PHP, EUR using your actual bank rate." },
-              { href: "/pakistan-freelancer-tax", title: "Pakistan Tax Calculator →", desc: "Calculate Section 154A withholding tax on freelance remittances." },
-              { href: "/guides/upwork-fees-explained", title: "Upwork Fees Guide →", desc: "Complete breakdown of Upwork's current 0%–15% fee structure." },
-              { href: "/guides/fiverr-fees-explained", title: "Fiverr Fees Guide →", desc: "Everything about Fiverr's flat 20% seller commission." },
+              { href: "/usd-to-pkr-calculator/", title: "Currency Converter →", desc: "Convert USD earnings to PKR, INR, PHP, EUR using your actual bank rate." },
+              { href: "/pakistan-freelancer-tax/", title: "Pakistan Tax Calculator →", desc: "Calculate Section 154A withholding tax on freelance remittances." },
+              { href: "/guides/upwork-fees-explained/", title: "Upwork Fees Guide →", desc: "Complete breakdown of Upwork's current 0%–15% fee structure." },
+              { href: "/guides/fiverr-fees-explained/", title: "Fiverr Fees Guide →", desc: "Everything about Fiverr's flat 20% seller commission." },
             ].map((link, i) => (
               <Link key={i} href={link.href} className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
                 <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">{link.title}</p>

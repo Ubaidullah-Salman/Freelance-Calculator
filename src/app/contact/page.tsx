@@ -78,14 +78,14 @@ export default function ContactPage() {
             >
               support@freelancecalc.app
             </a>
-            <p className="mt-2 text-[11px] text-stone-400">Typical response time: within 24–48 hours</p>
+            <p className="mt-2 text-[11px] text-stone-600">Typical response time: within 24–48 hours</p>
           </div>
 
           <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700 font-bold mb-3 text-base">
               💡
             </div>
-            <h2 className="text-base font-bold text-stone-900">Fee Updates & Policy</h2>
+            <h2 className="text-base font-bold text-stone-900">Fee Updates &amp; Policy</h2>
             <p className="mt-1 text-xs text-stone-600 leading-relaxed">
               Did Upwork, Fiverr, or local tax authorities announce a rate change? Let our research team know:
             </p>
@@ -95,9 +95,39 @@ export default function ContactPage() {
             >
               Report a Fee Change →
             </a>
-            <p className="mt-2 text-[11px] text-stone-400">Help us keep data 100% accurate</p>
+            <p className="mt-2 text-[11px] text-stone-600">Help us keep data 100% accurate</p>
           </div>
         </div>
+
+        <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs space-y-3">
+          <h2 className="text-base font-bold text-stone-900">How We Can Help</h2>
+          <p className="text-xs text-stone-600 leading-relaxed">
+            FreelanceCalc is maintained as a free, browser-first resource for independent contractors, remote developers, designers, and writers. When emailing us, please include the tool URL and browser details if you are reporting a layout or PDF export issue.
+          </p>
+          <ul className="list-disc list-inside space-y-1.5 text-xs text-stone-600">
+            <li>
+              <strong>Calculator &amp; Tool Bug Reports:</strong> Issues with PDF generation, CSV exports, rounding, or mobile display on the Invoice Generator or Time Card Calculator.
+            </li>
+            <li>
+              <strong>Platform Fee &amp; Tax Rate Updates:</strong> Policy changes from Upwork, Fiverr, Payoneer, Wise, or Pakistan FBR Section 154A withholding rules.
+            </li>
+            <li>
+              <strong>Privacy &amp; Compliance Inquiries:</strong> Questions regarding our{" "}
+              <Link href="/privacy-policy/" className="text-emerald-700 underline">
+                Privacy Policy
+              </Link>
+              ,{" "}
+              <Link href="/disclaimer/" className="text-emerald-700 underline">
+                Disclaimer
+              </Link>
+              , or{" "}
+              <Link href="/terms/" className="text-emerald-700 underline">
+                Terms &amp; Conditions
+              </Link>
+              .
+            </li>
+          </ul>
+        </section>
 
         <section className="rounded-xl border border-stone-200 bg-stone-50/70 p-5">
           <h2 className="text-base font-bold text-stone-900 mb-2">Frequently Asked Inquiries</h2>
@@ -108,7 +138,7 @@ export default function ContactPage() {
             </div>
             <div>
               <p className="font-semibold text-stone-800">Do you store any financial details I enter?</p>
-              <p className="mt-0.5 text-stone-600">Never. All calculations are executed purely in your browser client-side.</p>
+              <p className="mt-0.5 text-stone-600">Never. All calculations, invoice drafts, and timesheets stay purely in your browser.</p>
             </div>
           </div>
         </section>
@@ -116,22 +146,28 @@ export default function ContactPage() {
         {/* Quick Links */}
         <div className="border-t border-stone-200 pt-6 flex flex-wrap gap-3">
           <Link
-            href="/about"
+            href="/about/"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
             About Us
           </Link>
           <Link
-            href="/privacy-policy"
+            href="/disclaimer/"
+            className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
+          >
+            Disclaimer
+          </Link>
+          <Link
+            href="/privacy-policy/"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
             Privacy Policy
           </Link>
           <Link
-            href="/terms"
+            href="/terms/"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
-            Terms of Service
+            Terms &amp; Conditions
           </Link>
         </div>
       </div>
