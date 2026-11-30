@@ -5,9 +5,9 @@ import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
-  title: "Freelance Fee Calculator (2026) — Upwork & Fiverr Fees",
+  title: "Pakistan Freelancer Take-Home Calculator — Upwork, Fiverr, Payoneer to PKR",
   description:
-    "Instant take-home pay calculators for Upwork fees (0%–15%), Fiverr commission (20%), currency conversion, and freelance taxes.",
+    "Estimate your net PKR from Upwork or Fiverr: platform fee → Payoneer → FX rate → FBR withholding tax in one flow. Free calculators for Pakistani freelancers.",
   alternates: {
     canonical: `${SITE_URL}/`,
     languages: {
@@ -16,22 +16,42 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Freelance Fee Calculator (2026) — Upwork & Fiverr Fees",
+    title: "Pakistan Freelancer Take-Home Calculator — Upwork, Fiverr, Payoneer to PKR",
     description:
-      "Instant take-home pay calculators for Upwork fees (0%–15%), Fiverr commission (20%), currency conversion, and freelance taxes.",
+      "Full chain: Gross USD → platform fee → Payoneer → bank FX rate → FBR Section 154A tax → Net PKR. Free calculators, no sign-up required.",
     url: `${SITE_URL}/`,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pakistan Freelancer Take-Home Calculator — Upwork, Fiverr to PKR",
+    description: "Platform fee → Payoneer → bank FX → FBR Section 154A → Net PKR. Free estimate tool for Pakistani freelancers.",
   },
 };
 
 const PLATFORM_TOOLS = [
+  {
+    href: "/pakistan-freelancer-take-home",
+    badge: "🇵🇰 Take-Home",
+    badgeColor: "bg-teal-50 text-teal-800 border-teal-200",
+    fee: "Full chain",
+    title: "Pakistan Freelancer Take-Home Calculator",
+    subtitle: "Gross USD → platform fee → Payoneer → bank FX rate → FBR tax → Net PKR. Forward and reverse modes.",
+    features: [
+      "Chains Upwork/Fiverr fee, Payoneer, FX, and FBR Section 154A",
+      "Reverse: enter target PKR → get required quote in USD",
+      "Copy result & downloadable estimate card",
+    ],
+    cta: "Calculate Take-Home PKR",
+    id: "tool-card-take-home",
+  },
   {
     href: "/upwork-fee-calculator",
     badge: "Upwork",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     fee: "0% to 15% sliding",
     title: "Upwork Fee Calculator",
-    subtitle: "Calculate your exact take-home pay on fixed-price or hourly Upwork contracts.",
+    subtitle: "Estimate your take-home pay on fixed-price or hourly Upwork contracts.",
     features: [
       "Per-contract fee (standard 10% or BYO 0%)",
       "Bonus & additional payment support",
@@ -69,36 +89,6 @@ const PLATFORM_TOOLS = [
     ],
     cta: "Convert Freelance Income",
     id: "tool-card-usd-pkr",
-  },
-  {
-    href: "/invoice-generator",
-    badge: "New",
-    badgeColor: "bg-orange-50 text-orange-800 border-orange-200",
-    fee: "Free / Private",
-    title: "Invoice Generator",
-    subtitle: "Create professional, branded PDF invoices directly in your browser. All data stays local.",
-    features: [
-      "Auto-save drafts to local storage",
-      "Supports 6 major currencies & tax/discounts",
-      "Clean, printer-friendly PDF export",
-    ],
-    cta: "Generate Invoice",
-    id: "tool-card-invoice",
-  },
-  {
-    href: "/time-card-calculator",
-    badge: "Time Card",
-    badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    fee: "Hours & Overtime",
-    title: "Time Card Calculator",
-    subtitle: "Track work hours, breaks, and overtime. Export timesheets as PDF/CSV.",
-    features: [
-      "Multiple work sessions & overnight shifts",
-      "Daily overtime & custom multipliers",
-      "PDF & CSV timesheet export",
-    ],
-    cta: "Calculate Time Card",
-    id: "tool-card-time-card",
   },
 ];
 
@@ -168,26 +158,26 @@ export default function HomePage() {
       <section className="mb-10 text-center sm:text-left">
         <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-700 shadow-xs">
           <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>100% Free • Updated 2026 Platform Rules</span>
+          <span>🇵🇰 Built for Pakistani Freelancers • Free • Updated 2026</span>
         </div>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-          Know your real freelance earnings.
+          Pakistan Freelancer Take-Home Calculator
         </h1>
         <p className="mt-2.5 max-w-2xl text-base text-stone-600 sm:text-lg leading-relaxed">
-          See exactly how much hits your bank account after platform commissions, withdrawal fees, exchange rates, and taxes. <Link href="/guides" className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Browse all guides</Link> to learn the complete breakdown for each platform.
+          Estimate your net PKR from Upwork, Fiverr, or Payoneer — platform fee → withdrawal → bank FX rate → FBR Section 154A withholding tax, chained in one flow. <Link href="/pakistan-freelancer-take-home/" className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Try the full take-home calculator →</Link>
         </p>
 
         {/* Feature Badges */}
         <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs text-stone-700 font-medium">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-stone-100 px-2.5 py-1">
-            ✓ Upwork 0%–15% Rules
+            ✓ FBR 154A Tax Included
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-md bg-stone-100 px-2.5 py-1">
             ✓ Fiverr 20% Breakdown
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-md bg-stone-100 px-2.5 py-1">
-            ✓ 9 Global Currencies
+            ✓ Payoneer → PKR Chain
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-md bg-stone-100 px-2.5 py-1">
             ✓ Zero Sign-Up Required
@@ -202,7 +192,7 @@ export default function HomePage() {
             id="platform-tools-heading"
             className="text-sm font-semibold uppercase tracking-wider text-stone-600"
           >
-            Platform Calculators
+            Platform Calculators & Tools
           </h2>
           <span className="text-xs text-stone-500">Instant results</span>
         </div>
@@ -407,10 +397,10 @@ export default function HomePage() {
               3
             </span>
             <h3 className="mt-2 text-sm font-semibold text-stone-900">
-              See Exact Take-Home
+              See Your Estimated Take-Home
             </h3>
             <p className="mt-1 text-xs text-stone-600 leading-relaxed">
-              Know exactly how much cash lands in your local bank account.
+              Estimate how much cash lands in your local bank account.
             </p>
           </div>
         </div>

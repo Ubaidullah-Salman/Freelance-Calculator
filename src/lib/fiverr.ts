@@ -13,6 +13,8 @@
  *   - https://help.fiverr.com/hc/en-us/articles/360011219218 (withdrawal fees)
  */
 
+import { PLATFORM_FEES, WITHDRAWAL_FEES } from "./rates-config";
+
 export type FiverrWithdrawalMethod =
   | "payoneer"
   | "paypal"
@@ -31,8 +33,8 @@ export const FIVERR_WITHDRAWAL_OPTIONS: Record<
 > = {
   payoneer: {
     label: "Payoneer",
-    fee: 0,
-    feeNote: "No Fiverr fee (Payoneer may charge separately)",
+    fee: WITHDRAWAL_FEES.payoneer.flatUSD,
+    feeNote: WITHDRAWAL_FEES.payoneer.note,
   },
   paypal: {
     label: "PayPal",
@@ -41,8 +43,8 @@ export const FIVERR_WITHDRAWAL_OPTIONS: Record<
   },
   bank_transfer: {
     label: "Bank Transfer (Wire)",
-    fee: 3,
-    feeNote: "$3 flat fee per withdrawal from Fiverr",
+    fee: WITHDRAWAL_FEES.bankTransfer.flatUSD,
+    feeNote: WITHDRAWAL_FEES.bankTransfer.note,
   },
   fiverr_revenue_card: {
     label: "Fiverr Revenue Card",
@@ -85,7 +87,7 @@ export function calculateFiverrFee(
   if (tipAmount < 0) throw new Error("tipAmount must be non-negative");
 
   const grossAmount = orderAmount + extrasAmount + tipAmount;
-  const platformFeeRate = 0.2; // Standard 20%
+  const platformFeeRate = PLATFORM_FEES.fiverr.rate / 100; // Standard 20%
   const platformFeeAmount = grossAmount * platformFeeRate;
   const afterPlatformFee = grossAmount - platformFeeAmount;
   const withdrawalFee = FIVERR_WITHDRAWAL_OPTIONS[withdrawalMethod]?.fee ?? 0;

@@ -150,12 +150,30 @@ export default function PrivacyPolicyPage() {
         </section>
       </div>
 
-      <div className="mt-10 pt-6 border-t border-stone-200">
+      <div className="mt-10 pt-6 border-t border-stone-200 flex flex-wrap gap-3">
         <Link
           href="/"
-          className="text-xs font-semibold text-stone-900 hover:text-emerald-800 transition-colors"
+          className="rounded-lg bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-800 transition-colors"
         >
-          ← Return to FreelanceCalc Home
+          ← Back to Calculators
+        </Link>
+        <Link
+          href="/terms/"
+          className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
+        >
+          Terms of Service
+        </Link>
+        <Link
+          href="/disclaimer/"
+          className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
+        >
+          Disclaimer
+        </Link>
+        <Link
+          href="/contact/"
+          className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
+        >
+          Contact Us
         </Link>
       </div>
     </main>

@@ -6,6 +6,7 @@ import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import { RATES_LAST_VERIFIED } from "@/lib/rates-config";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
 
@@ -79,6 +80,23 @@ export default function UsdPkrPage() {
         <UsdPkrCalculator />
       </div>
 
+      {/* Rates badge + take-home CTA */}
+      <p className="mt-2 text-xs text-stone-400 text-right">
+        Rates last verified: {RATES_LAST_VERIFIED} · Estimates only
+      </p>
+      <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-blue-900">Need full take-home after taxes?</p>
+          <p className="text-xs text-blue-700 mt-0.5">Use the Pakistan take-home calculator to chain FX conversion with platform fees and FBR withholding tax.</p>
+        </div>
+        <Link
+          href="/pakistan-freelancer-take-home/"
+          className="shrink-0 rounded-md bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition-colors"
+        >
+          Take-Home Calculator →
+        </Link>
+      </div>
+
       {/* Helpful Resource / Affiliate Callout */}
       <div className="mt-6">
         <AffiliateTip platform="currency" />
@@ -122,7 +140,7 @@ export default function UsdPkrPage() {
           </div>
 
           <p className="text-xs text-stone-500">
-            Exchange rates fluctuate continually. Enter your provider&apos;s settlement rate for exact take-home projections.
+            Exchange rates fluctuate continually. Enter your provider&apos;s settlement rate for estimated take-home projections.
           </p>
 
           {/* In-depth Guide Callout Banner */}

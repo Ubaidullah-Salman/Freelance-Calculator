@@ -9,6 +9,7 @@ import {
   type PsebRegistration,
 } from "@/lib/tax";
 import { formatPKR, formatUSD } from "@/lib/formatters";
+import { RATES_LAST_VERIFIED } from "@/lib/rates-config";
 import InputField from "@/components/ui/InputField";
 import ResultCard from "@/components/ui/ResultCard";
 
@@ -20,13 +21,13 @@ export default function TaxCalculator() {
 
   const [currencyMode, setCurrencyMode] = useState<"USD" | "PKR">("USD");
   const [amountStr, setAmountStr] = useState("1000");
-  const [exchangeRateStr, setExchangeRateStr] = useState("278.50");
+  const [exchangeRateStr, setExchangeRateStr] = useState("283");
   const [error, setError] = useState("");
 
   const parsedAmount = parseFloat(amountStr);
   const isValidAmount = amountStr !== "" && !isNaN(parsedAmount) && parsedAmount >= 0;
 
-  const parsedExchangeRate = parseFloat(exchangeRateStr) || 278.5;
+  const parsedExchangeRate = parseFloat(exchangeRateStr) || 283;
   const grossAmountPkr = isValidAmount
     ? currencyMode === "USD"
       ? parsedAmount * parsedExchangeRate
@@ -147,7 +148,7 @@ export default function TaxCalculator() {
             type="number"
             min="0"
             step={currencyMode === "USD" ? "10" : "1000"}
-            placeholder={currencyMode === "USD" ? "1000" : "278500"}
+            placeholder={currencyMode === "USD" ? "1000" : "283000"}
             prefix={currencyMode === "USD" ? "$" : "₨"}
             value={amountStr}
             onChange={handleAmountChange}
@@ -158,6 +159,9 @@ export default function TaxCalculator() {
                 : "Total gross amount realized in Pakistani Rupees"
             }
           />
+          {currencyMode === "USD" && (
+            <p className="text-[11px] text-stone-500 mt-1">These are estimated figures — actual PKR depends on your bank rate.</p>
+          )}
         </div>
 
         {/* Exchange rate (if USD) */}
@@ -168,11 +172,11 @@ export default function TaxCalculator() {
             type="number"
             min="1"
             step="0.01"
-            placeholder="278.50"
+            placeholder="283"
             suffix="PKR"
             value={exchangeRateStr}
             onChange={(e) => setExchangeRateStr(e.target.value)}
-            helpText="Conversion rate applied by your receiving commercial bank"
+            helpText="Enter your bank's TT buying rate — this is an estimate"
           />
         )}
 
@@ -223,6 +227,11 @@ export default function TaxCalculator() {
                 id: "it_export",
                 label: "IT / IT-enabled Services Export",
                 desc: "Software dev, web design, apps, digital marketing, BPO, freelancing",
+              },
+              {
+                id: "social_media_creator",
+                label: "Social Media / Content Creator ⚠️",
+                desc: "Foreign remittances to creators — Section 154B (5%, pending gazette verification)",
               },
               {
                 id: "other_export",
@@ -395,6 +404,9 @@ export default function TaxCalculator() {
               </p>
               <div className="mt-3 border-t border-stone-100 pt-2 text-[11px] text-stone-600">
                 Statutory reference: {result.sectionReference}, Income Tax Ordinance 2001 (Rate Card Tax Year {result.taxYear}).
+              </div>
+              <div className="mt-1 text-[10px] text-stone-400">
+                Rates last verified: {RATES_LAST_VERIFIED} · Estimates only — consult a CA for filings.
               </div>
             </div>
           </div>

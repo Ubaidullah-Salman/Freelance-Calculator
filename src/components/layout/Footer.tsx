@@ -1,12 +1,13 @@
 import Link from "next/link";
 
 const TOOL_LINKS = [
-  { href: "/upwork-fee-calculator", label: "Upwork Fees" },
-  { href: "/fiverr-fee-calculator", label: "Fiverr Fees" },
-  { href: "/usd-to-pkr-calculator", label: "Currency Converter" },
-  { href: "/pakistan-freelancer-tax", label: "Pakistan Tax" },
-  { href: "/time-card-calculator", label: "Time Card Calculator" },
-  { href: "/invoice-generator", label: "Invoice Generator" },
+  { href: "/pakistan-freelancer-take-home/", label: "Pakistan Take-Home" },
+  { href: "/upwork-fee-calculator/", label: "Upwork Fees" },
+  { href: "/fiverr-fee-calculator/", label: "Fiverr Fees" },
+  { href: "/usd-to-pkr-calculator/", label: "Currency Converter" },
+  { href: "/pakistan-freelancer-tax/", label: "Pakistan Tax" },
+  { href: "/time-card-calculator/", label: "Time Card Calculator" },
+  { href: "/invoice-generator/", label: "Invoice Generator" },
 ];
 
 const GUIDE_LINKS = [
@@ -19,10 +20,11 @@ const GUIDE_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact Us" },
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
+  { href: "/about/", label: "About Us" },
+  { href: "/contact/", label: "Contact Us" },
+  { href: "/privacy-policy/", label: "Privacy Policy" },
+  { href: "/terms/", label: "Terms of Service" },
+  { href: "/disclaimer/", label: "Disclaimer" },
 ];
 
 export default function Footer() {
@@ -136,7 +138,12 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 border-t border-stone-100 pt-5 text-center sm:text-left text-[11px] leading-relaxed text-stone-600">
-          Disclaimer: FreelanceCalc provides independent estimates for planning purposes only. Not affiliated with, endorsed by, or sponsored by Upwork, Fiverr, or FBR Pakistan. Official rates should always be verified on each platform.
+          FreelanceCalc provides independent estimates for planning purposes only. Not affiliated with, endorsed by, or sponsored by Upwork, Fiverr, or FBR Pakistan. Official rates should always be verified on each platform.{" "}
+          <Link href="/disclaimer/" className="underline hover:text-stone-900">Full Disclaimer</Link>
+          {" · "}
+          <Link href="/privacy-policy/" className="underline hover:text-stone-900">Privacy Policy</Link>
+          {" · "}
+          <Link href="/terms/" className="underline hover:text-stone-900">Terms</Link>
         </div>
       </div>
     </footer>

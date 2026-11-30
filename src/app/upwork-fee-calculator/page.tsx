@@ -6,13 +6,14 @@ import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import { RATES_LAST_VERIFIED } from "@/lib/rates-config";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
-  title: "Upwork Fee Calculator (2026) — Calculate Exact Take-Home",
+  title: "Upwork Fee Calculator (2026) — Estimate Your Take-Home Pay",
   description:
-    "Calculate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts.",
+    "Estimate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts in PKR and other currencies.",
   alternates: {
     canonical: `${SITE_URL}/upwork-fee-calculator/`,
     languages: {
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Upwork Fee Calculator (2026) — Calculate Exact Take-Home",
+    title: "Upwork Fee Calculator (2026) — Estimate Your Take-Home Pay",
     description:
-      "Calculate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts.",
+      "Estimate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts in PKR and other currencies.",
     url: `${SITE_URL}/upwork-fee-calculator/`,
     type: "website",
   },
@@ -75,13 +76,30 @@ export default function UpworkPage() {
           Upwork Fee Calculator
         </h1>
         <p className="mt-1.5 text-sm text-stone-600 sm:text-base leading-relaxed">
-          Calculate your exact take-home payout after Upwork platform fees, contract bonuses, and local currency conversion.
+          Calculate your estimated take-home payout after Upwork platform fees, contract bonuses, and local currency conversion.
         </p>
       </header>
 
       {/* Main Calculator */}
       <div className="rounded-lg border border-stone-200 bg-white p-5 sm:p-7">
         <UpworkCalculator />
+      </div>
+
+      {/* Rates badge + take-home CTA */}
+      <p className="mt-2 text-xs text-stone-400 text-right">
+        Rates last verified: {RATES_LAST_VERIFIED} · Estimates only
+      </p>
+      <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-emerald-900">Want the full picture?</p>
+          <p className="text-xs text-emerald-700 mt-0.5">Chain Upwork fee → Payoneer → FX → FBR tax → Net PKR in one calculator.</p>
+        </div>
+        <Link
+          href="/pakistan-freelancer-take-home/"
+          className="shrink-0 rounded-md bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 transition-colors"
+        >
+          Take-Home Calculator →
+        </Link>
       </div>
 
       {/* Helpful Resource / Affiliate Callout */}
