@@ -1,10 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { FeatureCard } from "@/components/time-card/FeatureCard";
 import RelatedLinks from "@/components/ui/RelatedLinks";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
 
 
 const TimeCardProvider = dynamic(
@@ -104,12 +107,57 @@ export default function TimeCardCalculatorPage() {
     },
   ];
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Time Card Calculator",
+        item: `${SITE_URL}/time-card-calculator/`,
+      },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <WebApplicationSchema
         name="FreelanceCalc Time Card Calculator"
         description="Free time card calculator for freelancers and hourly workers. Calculate work hours, breaks, overtime, and estimated pay. Download timesheet as PDF or CSV."
+        url={`${SITE_URL}/time-card-calculator/`}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="mb-4 text-xs text-stone-600">
+        <Link href="/" className="hover:text-stone-900">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">›</span>
+        <span className="text-stone-900 font-medium">Time Card Calculator</span>
+      </nav>
 
       {/* Header */}
       <section className="mb-8">
@@ -121,7 +169,15 @@ export default function TimeCardCalculatorPage() {
           Free Time Card Calculator
         </h1>
         <p className="mt-2.5 max-w-3xl text-base text-stone-600 sm:text-lg leading-relaxed">
-          Calculate weekly work hours, unpaid breaks, overtime, and estimated pay. Download a timesheet PDF or CSV—no signup required.
+          Calculate weekly work hours, unpaid breaks, overtime, and estimated pay. Download a timesheet PDF or CSV—no signup required. Ready to bill your client? Send a PDF with our{" "}
+          <Link href="/invoice-generator/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+            Free Invoice Generator
+          </Link>{" "}
+          or read our{" "}
+          <Link href="/guides/how-to-track-freelance-hours/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+            Freelance Time Tracking Guide
+          </Link>
+          .
         </p>
       </section>
 

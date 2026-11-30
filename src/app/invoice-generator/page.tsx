@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import RelatedLinks from "@/components/ui/RelatedLinks";
@@ -76,12 +77,57 @@ export default function InvoiceGeneratorPage() {
     },
   ];
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Invoice Generator",
+        item: `${SITE_URL}/invoice-generator/`,
+      },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <WebApplicationSchema
         name="FreelanceCalc Invoice Generator"
         description="Free professional invoice generator for freelancers. Create PDF invoices with customizable branding, line items, discount, tax, and partial payments."
+        url={`${SITE_URL}/invoice-generator/`}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="mb-4 text-xs text-stone-600">
+        <Link href="/" className="hover:text-stone-900">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">›</span>
+        <span className="text-stone-900 font-medium">Invoice Generator</span>
+      </nav>
 
       {/* Header */}
       <section className="mb-8">
@@ -90,10 +136,18 @@ export default function InvoiceGeneratorPage() {
           <span>100% Free • No Sign-Up • Private</span>
         </div>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-          Invoice Generator
+          Free Invoice Generator
         </h1>
         <p className="mt-2.5 max-w-3xl text-base text-stone-600 sm:text-lg leading-relaxed">
-          Create professional PDF invoices in minutes. Customize your branding, add line items with decimal quantities, apply discounts and taxes, and download print-ready invoices. All data stays in your browser.
+          Create professional PDF invoices in minutes. Customize your branding, add line items with decimal quantities, apply discounts and taxes, and download print-ready invoices. All data stays in your browser. Need to track hourly work first? Use our{" "}
+          <Link href="/time-card-calculator/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+            Time Card Calculator
+          </Link>{" "}
+          or read our{" "}
+          <Link href="/guides/freelance-invoice-template/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+            Freelance Invoice Template Guide
+          </Link>
+          .
         </p>
       </section>
 
@@ -170,6 +224,65 @@ export default function InvoiceGeneratorPage() {
             desc="Bill partial hours or units with decimal quantity support (e.g., 2.5 hrs)."
           />
         </div>
+      </section>
+
+      {/* How to Create a Freelance Invoice */}
+      <section className="mb-12 rounded-xl border border-stone-200 bg-white p-6 space-y-6" aria-labelledby="how-to-invoice-heading">
+        <div>
+          <h2 id="how-to-invoice-heading" className="text-xl font-bold text-stone-900">
+            How to Create a Professional Freelance Invoice
+          </h2>
+          <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+            A clear, itemized invoice helps clients approve payments faster and gives you clean records for tax season. Follow these four steps to generate a print-ready PDF invoice in your browser:
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div className="rounded-lg border border-stone-200 bg-stone-50/60 p-4">
+            <h3 className="font-semibold text-stone-900">1. Add Business &amp; Client Details</h3>
+            <p className="mt-1.5 text-stone-600 leading-relaxed">
+              Enter your business name, email, optional logo, and your client&apos;s billing details. Set a sequential invoice number, issue date, and payment due date.
+            </p>
+          </div>
+          <div className="rounded-lg border border-stone-200 bg-stone-50/60 p-4">
+            <h3 className="font-semibold text-stone-900">2. Itemize Deliverables or Hours</h3>
+            <p className="mt-1.5 text-stone-600 leading-relaxed">
+              Add line items with clear descriptions, decimal quantities (e.g., 12.5 hours), and unit rates. Track sessions beforehand with our{" "}
+              <Link href="/time-card-calculator/" className="text-emerald-700 underline">
+                Time Card Calculator
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="rounded-lg border border-stone-200 bg-stone-50/60 p-4">
+            <h3 className="font-semibold text-stone-900">3. Apply Tax, Discounts &amp; Deposits</h3>
+            <p className="mt-1.5 text-stone-600 leading-relaxed">
+              Choose from USD, EUR, GBP, CAD, AUD, or PKR. Apply optional percentage discounts, sales tax/VAT, or record partial deposits so the Balance Due updates automatically.
+            </p>
+          </div>
+          <div className="rounded-lg border border-stone-200 bg-stone-50/60 p-4">
+            <h3 className="font-semibold text-stone-900">4. Export PDF &amp; Save Backup</h3>
+            <p className="mt-1.5 text-stone-600 leading-relaxed">
+              Include structured bank, IBAN, SWIFT, or Wise payment instructions, then download your A4 or US Letter PDF. Export a JSON backup anytime.
+            </p>
+          </div>
+        </div>
+
+        <p className="text-xs text-stone-600 leading-relaxed border-t border-stone-100 pt-4">
+          Billing international clients? Estimate bank exchange payouts with our{" "}
+          <Link href="/usd-to-pkr-calculator/" className="text-emerald-700 font-medium underline">
+            Freelance Currency Converter
+          </Link>{" "}
+          or check net platform payouts with the{" "}
+          <Link href="/upwork-fee-calculator/" className="text-emerald-700 font-medium underline">
+            Upwork Fee Calculator
+          </Link>{" "}
+          and{" "}
+          <Link href="/fiverr-fee-calculator/" className="text-emerald-700 font-medium underline">
+            Fiverr Fee Calculator
+          </Link>
+          .
+        </p>
       </section>
 
       {/* FAQ Section */}
