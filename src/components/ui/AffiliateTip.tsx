@@ -68,7 +68,7 @@ export default function AffiliateTip({ platform, className }: AffiliateTipProps)
         </span>
         <span className="text-[11px] text-stone-500 font-medium">Helpful Resource</span>
       </div>
-      <h4 className="mt-2 text-sm font-semibold text-stone-900">{tip.title}</h4>
+      <h2 className="mt-2 text-sm font-semibold text-stone-900">{tip.title}</h2>
       <p className="mt-1 text-xs text-stone-600 leading-relaxed">{tip.description}</p>
       <div className="mt-3">
         <a

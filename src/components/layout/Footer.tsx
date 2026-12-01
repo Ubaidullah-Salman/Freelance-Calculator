@@ -42,12 +42,12 @@ export default function Footer() {
             <p className="mt-1.5 max-w-xs text-[11px] text-stone-500 leading-relaxed">
               Transparent, private fee and tax calculators for remote freelancers and international contractors.
             </p>
-            <div className="mt-3 flex items-center gap-3 text-stone-500">
+            <div className="mt-3 flex items-center gap-1 text-stone-500">
               <a
                 href="https://x.com/freelancecalc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-stone-700 transition-colors"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center -ml-3 hover:text-stone-700 transition-colors"
                 aria-label="X (Twitter)"
               >
                 <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -58,7 +58,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/company/freelancecalc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-stone-700 transition-colors"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-stone-700 transition-colors"
                 aria-label="LinkedIn"
               >
                 <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -69,7 +69,7 @@ export default function Footer() {
                 href="https://github.com/freelancecalc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-stone-700 transition-colors"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-stone-700 transition-colors"
                 aria-label="GitHub"
               >
                 <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -89,7 +89,7 @@ export default function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-stone-600 transition-colors hover:text-stone-950"
+                      className="inline-block py-1.5 sm:py-0 text-stone-600 transition-colors hover:text-stone-950"
                     >
                       {label}
                     </Link>
@@ -107,7 +107,7 @@ export default function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-stone-600 transition-colors hover:text-stone-950"
+                      className="inline-block py-1.5 sm:py-0 text-stone-600 transition-colors hover:text-stone-950"
                     >
                       {label}
                     </Link>
@@ -125,7 +125,7 @@ export default function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-stone-600 transition-colors hover:text-stone-950"
+                      className="inline-block py-1.5 sm:py-0 text-stone-600 transition-colors hover:text-stone-950"
                     >
                       {label}
                     </Link>

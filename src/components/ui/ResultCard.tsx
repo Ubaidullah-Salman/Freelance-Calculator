@@ -119,7 +119,7 @@ export default function ResultCard({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 text-xs text-stone-500 transition-colors hover:text-stone-900 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#44684f]"
+            className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 py-1.5 px-2 -ml-2 sm:py-0 sm:px-0 sm:ml-0 text-xs text-stone-500 transition-colors hover:text-stone-900 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#44684f]"
             aria-label="Copy breakdown to clipboard"
           >
             <svg

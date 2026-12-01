@@ -215,14 +215,14 @@ export function TimeCardEditor({
           <button
             type="button"
             onClick={handleLoadSample}
-            className="rounded border border-stone-200 bg-white px-2.5 py-1 font-medium text-stone-700 hover:bg-stone-100 transition-colors shadow-2xs cursor-pointer"
+            className="rounded border border-stone-200 bg-white px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-0 font-medium text-stone-700 hover:bg-stone-100 transition-colors shadow-2xs cursor-pointer"
           >
             Load 5-Day Sample
           </button>
           <button
             type="button"
             onClick={handleClearAll}
-            className="rounded border border-stone-200 bg-white px-2.5 py-1 font-medium text-stone-600 hover:text-rose-600 hover:bg-rose-50 transition-colors shadow-2xs cursor-pointer"
+            className="rounded border border-stone-200 bg-white px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-0 font-medium text-stone-600 hover:text-rose-600 hover:bg-rose-50 transition-colors shadow-2xs cursor-pointer"
           >
             Clear All
           </button>
@@ -455,7 +455,7 @@ export function TimeCardEditor({
                   <button
                     type="button"
                     onClick={() => handleRemoveSession(index)}
-                    className="text-xs font-medium text-stone-400 hover:text-rose-600 transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-0 px-2 -mr-2 sm:px-0 sm:mr-0 inline-flex items-center text-xs font-medium text-stone-400 hover:text-rose-600 transition-colors cursor-pointer"
                     aria-label={`Remove session ${index + 1}`}
                   >
                     Remove
