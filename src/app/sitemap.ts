@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const contentUpdated = new Date("2026-11-26T00:00:00Z");
@@ -14,103 +14,103 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/invoice-generator/`,
+      url: `${SITE_URL}/invoice-generator`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
-      url: `${SITE_URL}/time-card-calculator/`,
+      url: `${SITE_URL}/time-card-calculator`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
-      url: `${SITE_URL}/upwork-fee-calculator/`,
+      url: `${SITE_URL}/upwork-fee-calculator`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/fiverr-fee-calculator/`,
+      url: `${SITE_URL}/fiverr-fee-calculator`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/usd-to-pkr-calculator/`,
+      url: `${SITE_URL}/usd-to-pkr-calculator`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/pakistan-freelancer-tax/`,
+      url: `${SITE_URL}/pakistan-freelancer-tax`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/guides/`,
+      url: `${SITE_URL}/guides`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/guides/freelance-invoice-template/`,
+      url: `${SITE_URL}/guides/freelance-invoice-template`,
       lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+      url: `${SITE_URL}/guides/how-to-track-freelance-hours`,
       lastModified: contentUpdated,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/guides/upwork-fees-explained/`,
+      url: `${SITE_URL}/guides/upwork-fees-explained`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/guides/fiverr-fees-explained/`,
+      url: `${SITE_URL}/guides/fiverr-fees-explained`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/guides/freelancer-currency-conversion/`,
+      url: `${SITE_URL}/guides/freelancer-currency-conversion`,
       lastModified: contentUpdated,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/about/`,
+      url: `${SITE_URL}/about`,
       lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
-      url: `${SITE_URL}/contact/`,
+      url: `${SITE_URL}/contact`,
       lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
-      url: `${SITE_URL}/disclaimer/`,
+      url: `${SITE_URL}/disclaimer`,
       lastModified: legalUpdated,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${SITE_URL}/privacy-policy/`,
+      url: `${SITE_URL}/privacy-policy`,
       lastModified: legalUpdated,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${SITE_URL}/terms/`,
+      url: `${SITE_URL}/terms`,
       lastModified: legalUpdated,
       changeFrequency: "yearly",
       priority: 0.3,

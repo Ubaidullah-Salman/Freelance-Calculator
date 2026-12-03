@@ -1,7 +1,4 @@
-import type { Metadata } from "next";
-import { metadata } from "./metadata";
-
-export { metadata };
+export { metadata } from "./metadata";
 
 export default function TimeCardLayout({
   children,

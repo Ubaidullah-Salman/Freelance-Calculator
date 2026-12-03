@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
 import type { InvoiceData } from "@/lib/invoice";
 import type { InvoiceTotals } from "@/lib/invoice";
 import { calculateTotals, createEmptyInvoice, loadDraft } from "@/lib/invoice";
@@ -16,25 +16,21 @@ interface InvoiceContextValue {
 const InvoiceContext = createContext<InvoiceContextValue | null>(null);
 
 export function InvoiceProvider({ children }: { children: React.ReactNode }) {
-  const [invoice, setInvoice] = useState<InvoiceData | null>(null);
-  const [totals, setTotals] = useState<InvoiceTotals | null>(null);
-
-  // Initialize from draft or empty
-  useEffect(() => {
-    const saved = loadDraft();
-    if (saved) {
-      setInvoice(saved);
-      setTotals(calculateTotals(saved.lineItems, saved.discountPercent, saved.taxPercent, saved.amountPaid, saved.currency));
-    } else {
-      const empty = createEmptyInvoice();
-      setInvoice(empty);
-      setTotals(calculateTotals(empty.lineItems, empty.discountPercent, empty.taxPercent, empty.amountPaid, empty.currency));
-    }
-  }, []);
+  const [state, setState] = useState(() => {
+    const invoice = loadDraft() ?? createEmptyInvoice();
+    const totals = calculateTotals(
+      invoice.lineItems,
+      invoice.discountPercent,
+      invoice.taxPercent,
+      invoice.amountPaid,
+      invoice.currency
+    );
+    return { invoice, totals };
+  });
+  const { invoice, totals } = state;
 
   const handlePreviewChange = useCallback((inv: InvoiceData, tots: InvoiceTotals) => {
-    setInvoice(inv);
-    setTotals(tots);
+    setState({ invoice: inv, totals: tots });
   }, []);
 
   return (

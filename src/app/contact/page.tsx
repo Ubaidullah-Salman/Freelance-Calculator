@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Contact FreelanceCalc — Support, Feedback & Inquiries",
   description:
     "Get in touch with the FreelanceCalc team for support, fee update suggestions, bug reports, or general freelance tool inquiries.",
   alternates: {
-    canonical: `${SITE_URL}/contact/`,
+    canonical: `${SITE_URL}/contact`,
     languages: {
-      en: `${SITE_URL}/contact/`,
-      "x-default": `${SITE_URL}/contact/`,
+      en: `${SITE_URL}/contact`,
+      "x-default": `${SITE_URL}/contact`,
     },
   },
   openGraph: {
     title: "Contact FreelanceCalc — Support, Feedback & Inquiries",
     description: "Get in touch with the FreelanceCalc team for support, fee update suggestions, bug reports, or general freelance tool inquiries.",
-    url: `${SITE_URL}/contact/`,
+    url: `${SITE_URL}/contact`,
     type: "website",
   },
 };
@@ -37,7 +37,7 @@ export default function ContactPage() {
         "@type": "ListItem",
         position: 2,
         name: "Contact",
-        item: `${SITE_URL}/contact/`,
+        item: `${SITE_URL}/contact`,
       },
     ],
   };
@@ -113,15 +113,15 @@ export default function ContactPage() {
             </li>
             <li>
               <strong>Privacy &amp; Compliance Inquiries:</strong> Questions regarding our{" "}
-              <Link href="/privacy-policy/" className="text-emerald-700 underline">
+              <Link href="/privacy-policy" className="text-emerald-700 underline">
                 Privacy Policy
               </Link>
               ,{" "}
-              <Link href="/disclaimer/" className="text-emerald-700 underline">
+              <Link href="/disclaimer" className="text-emerald-700 underline">
                 Disclaimer
               </Link>
               , or{" "}
-              <Link href="/terms/" className="text-emerald-700 underline">
+              <Link href="/terms" className="text-emerald-700 underline">
                 Terms &amp; Conditions
               </Link>
               .
@@ -146,25 +146,25 @@ export default function ContactPage() {
         {/* Quick Links */}
         <div className="border-t border-stone-200 pt-6 flex flex-wrap gap-3">
           <Link
-            href="/about/"
+            href="/about"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
             About Us
           </Link>
           <Link
-            href="/disclaimer/"
+            href="/disclaimer"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
             Disclaimer
           </Link>
           <Link
-            href="/privacy-policy/"
+            href="/privacy-policy"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
             Privacy Policy
           </Link>
           <Link
-            href="/terms/"
+            href="/terms"
             className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
           >
             Terms &amp; Conditions

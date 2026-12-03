@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Privacy Policy & Data Protection",
   description:
     "Privacy policy for FreelanceCalc. Learn about our client-side privacy guarantee, data protection, and cookie disclosures.",
   alternates: {
-    canonical: `${SITE_URL}/privacy-policy/`,
+    canonical: `${SITE_URL}/privacy-policy`,
     languages: {
-      en: `${SITE_URL}/privacy-policy/`,
-      "x-default": `${SITE_URL}/privacy-policy/`,
+      en: `${SITE_URL}/privacy-policy`,
+      "x-default": `${SITE_URL}/privacy-policy`,
     },
   },
   openGraph: {
     title: "Privacy Policy & Data Protection",
     description: "Privacy policy for FreelanceCalc. Learn about our client-side privacy guarantee, data protection, and cookie disclosures.",
-    url: `${SITE_URL}/privacy-policy/`,
+    url: `${SITE_URL}/privacy-policy`,
     type: "website",
   },
 };

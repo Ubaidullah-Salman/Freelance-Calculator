@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Terms of Service & Usage Disclaimer",
   description:
     "Terms of service, educational disclaimers, and platform intellectual property notices for FreelanceCalc fee tools.",
   alternates: {
-    canonical: `${SITE_URL}/terms/`,
+    canonical: `${SITE_URL}/terms`,
     languages: {
-      en: `${SITE_URL}/terms/`,
-      "x-default": `${SITE_URL}/terms/`,
+      en: `${SITE_URL}/terms`,
+      "x-default": `${SITE_URL}/terms`,
     },
   },
   openGraph: {
     title: "Terms of Service & Usage Disclaimer",
     description: "Terms of service, educational disclaimers, and platform intellectual property notices for FreelanceCalc fee tools.",
-    url: `${SITE_URL}/terms/`,
+    url: `${SITE_URL}/terms`,
     type: "website",
   },
 };

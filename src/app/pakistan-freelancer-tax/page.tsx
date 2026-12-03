@@ -7,24 +7,24 @@ import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Pakistan Freelancer Tax Calculator (2026) — FBR 154A",
   description:
     "Calculate FBR Section 154A withholding tax on IT freelance export income: 0.25% PSEB rate vs 1% non-registered for FY 2026.",
   alternates: {
-    canonical: `${SITE_URL}/pakistan-freelancer-tax/`,
+    canonical: `${SITE_URL}/pakistan-freelancer-tax`,
     languages: {
-      en: `${SITE_URL}/pakistan-freelancer-tax/`,
-      "x-default": `${SITE_URL}/pakistan-freelancer-tax/`,
+      en: `${SITE_URL}/pakistan-freelancer-tax`,
+      "x-default": `${SITE_URL}/pakistan-freelancer-tax`,
     },
   },
   openGraph: {
     title: "Pakistan Freelancer Tax Calculator (2026) — FBR 154A",
     description:
       "Calculate FBR Section 154A withholding tax on IT freelance export income: 0.25% PSEB rate vs 1% non-registered for FY 2026.",
-    url: `${SITE_URL}/pakistan-freelancer-tax/`,
+    url: `${SITE_URL}/pakistan-freelancer-tax`,
     type: "website",
   },
 };
@@ -91,7 +91,7 @@ export default function PakistanTaxPage() {
       <WebApplicationSchema
         name="Pakistan Freelancer Tax Calculator"
         description="Calculate official FBR Section 154A withholding tax on IT and service export remittances for Tax Year 2027 / Finance Act 2026."
-        url={`${SITE_URL}/pakistan-freelancer-tax/`}
+        url={`${SITE_URL}/pakistan-freelancer-tax`}
       />
 
       {/* Header */}
@@ -251,7 +251,7 @@ export default function PakistanTaxPage() {
               </p>
             </div>
             <Link
-              href="/guides/freelancer-currency-conversion/"
+              href="/guides/freelancer-currency-conversion"
               className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-teal-800 transition-colors shrink-0"
             >
               Read Currency Guide →
@@ -267,22 +267,22 @@ export default function PakistanTaxPage() {
       <RelatedLinks
         links={[
           {
-            href: "/usd-to-pkr-calculator/",
+            href: "/usd-to-pkr-calculator",
             label: "Currency Converter",
             description: "Convert USD freelance earnings to global currencies",
           },
           {
-            href: "/upwork-fee-calculator/",
+            href: "/upwork-fee-calculator",
             label: "Upwork Fees",
             description: "Calculate what you keep after Upwork's 0%–15% fee",
           },
           {
-            href: "/fiverr-fee-calculator/",
+            href: "/fiverr-fee-calculator",
             label: "Fiverr Fees",
             description: "Calculate what you keep after Fiverr's standard 20% commission",
           },
           {
-            href: "/guides/freelancer-currency-conversion/",
+            href: "/guides/freelancer-currency-conversion",
             label: "Currency Conversion Guide",
             description: "How currency conversion affects your final local bank deposit",
           },

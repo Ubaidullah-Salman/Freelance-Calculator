@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Free Time Card Calculator — Work Hours, Breaks & Overtime",
@@ -20,17 +20,17 @@ export const metadata: Metadata = {
     "timesheet PDF export",
   ].join(", "),
   alternates: {
-    canonical: `${SITE_URL}/time-card-calculator/`,
+    canonical: `${SITE_URL}/time-card-calculator`,
     languages: {
-      en: `${SITE_URL}/time-card-calculator/`,
-      "x-default": `${SITE_URL}/time-card-calculator/`,
+      en: `${SITE_URL}/time-card-calculator`,
+      "x-default": `${SITE_URL}/time-card-calculator`,
     },
   },
   openGraph: {
     title: "Free Time Card Calculator — Work Hours, Breaks & Overtime",
     description:
       "Calculate weekly or biweekly work hours, unpaid breaks, and overtime. Download a free PDF or CSV timesheet with no sign-up required.",
-    url: `${SITE_URL}/time-card-calculator/`,
+    url: `${SITE_URL}/time-card-calculator`,
     type: "website",
     images: [
       {

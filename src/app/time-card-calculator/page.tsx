@@ -7,7 +7,7 @@ import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { FeatureCard } from "@/components/time-card/FeatureCard";
 import RelatedLinks from "@/components/ui/RelatedLinks";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 
 const TimeCardProvider = dynamic(
@@ -116,7 +116,7 @@ export default function TimeCardCalculatorPage() {
         "@type": "ListItem",
         position: 2,
         name: "Time Card Calculator",
-        item: `${SITE_URL}/time-card-calculator/`,
+        item: `${SITE_URL}/time-card-calculator`,
       },
     ],
   };
@@ -139,7 +139,7 @@ export default function TimeCardCalculatorPage() {
       <WebApplicationSchema
         name="FreelanceCalc Time Card Calculator"
         description="Free time card calculator for freelancers and hourly workers. Calculate work hours, breaks, overtime, and estimated pay. Download timesheet as PDF or CSV."
-        url={`${SITE_URL}/time-card-calculator/`}
+        url={`${SITE_URL}/time-card-calculator`}
       />
       <script
         type="application/ld+json"
@@ -170,11 +170,11 @@ export default function TimeCardCalculatorPage() {
         </h1>
         <p className="mt-2.5 max-w-3xl text-base text-stone-600 sm:text-lg leading-relaxed">
           Calculate weekly work hours, unpaid breaks, overtime, and estimated pay. Download a timesheet PDF or CSV—no signup required. Ready to bill your client? Send a PDF with our{" "}
-          <Link href="/invoice-generator/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+          <Link href="/invoice-generator" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
             Free Invoice Generator
           </Link>{" "}
           or read our{" "}
-          <Link href="/guides/how-to-track-freelance-hours/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+          <Link href="/guides/how-to-track-freelance-hours" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
             Freelance Time Tracking Guide
           </Link>
           .
@@ -481,17 +481,17 @@ export default function TimeCardCalculatorPage() {
         title="Related Guides & Tools"
         links={[
           {
-            href: "/guides/how-to-track-freelance-hours/",
+            href: "/guides/how-to-track-freelance-hours",
             label: "How to Track Freelance Hours",
             description: "Billable hours, decimal conversion, and timesheet tips.",
           },
           {
-            href: "/invoice-generator/",
+            href: "/invoice-generator",
             label: "Invoice Generator",
             description: "Turn your tracked hours into a professional PDF invoice.",
           },
           {
-            href: "/upwork-fee-calculator/",
+            href: "/upwork-fee-calculator",
             label: "Upwork Fee Calculator",
             description: "Calculate net take-home pay after platform fees.",
           },

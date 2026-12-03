@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Disclaimer — Financial, Tax & Platform Estimates",
   description:
     "Official disclaimer for FreelanceCalc. Learn about informational calculator limits, external links, affiliate disclosures, and platform independence.",
   alternates: {
-    canonical: `${SITE_URL}/disclaimer/`,
+    canonical: `${SITE_URL}/disclaimer`,
     languages: {
-      en: `${SITE_URL}/disclaimer/`,
-      "x-default": `${SITE_URL}/disclaimer/`,
+      en: `${SITE_URL}/disclaimer`,
+      "x-default": `${SITE_URL}/disclaimer`,
     },
   },
   openGraph: {
     title: "Disclaimer — Financial, Tax & Platform Estimates",
     description:
       "Official disclaimer for FreelanceCalc. Learn about informational calculator limits, external links, affiliate disclosures, and platform independence.",
-    url: `${SITE_URL}/disclaimer/`,
+    url: `${SITE_URL}/disclaimer`,
     type: "website",
   },
 };
@@ -29,7 +29,7 @@ export default function DisclaimerPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Disclaimer", item: `${SITE_URL}/disclaimer/` },
+      { "@type": "ListItem", position: 2, name: "Disclaimer", item: `${SITE_URL}/disclaimer` },
     ],
   };
 
@@ -90,7 +90,7 @@ export default function DisclaimerPage() {
           <h2 className="text-base font-bold text-stone-900 mb-2">5. Advertising &amp; Google AdSense</h2>
           <p>
             FreelanceCalc displays third-party advertisements served by Google AdSense to keep our calculators and PDF export tools 100% free without requiring user registration. Advertisements are clearly labeled and separated from calculator inputs and results. For details on advertising cookies and opt-out choices, please review our{" "}
-            <Link href="/privacy-policy/" className="text-emerald-700 underline">
+            <Link href="/privacy-policy" className="text-emerald-700 underline">
               Privacy Policy
             </Link>
             .
@@ -105,7 +105,7 @@ export default function DisclaimerPage() {
               support@freelancecalc.app
             </a>{" "}
             or visit our{" "}
-            <Link href="/contact/" className="text-emerald-700 underline">
+            <Link href="/contact" className="text-emerald-700 underline">
               Contact Us
             </Link>{" "}
             page.
@@ -116,10 +116,10 @@ export default function DisclaimerPage() {
           <Link href="/" className="text-emerald-700 hover:text-emerald-900 transition-colors">
             ← Return to FreelanceCalc Home
           </Link>
-          <Link href="/terms/" className="text-stone-600 hover:text-stone-900 transition-colors">
+          <Link href="/terms" className="text-stone-600 hover:text-stone-900 transition-colors">
             Terms &amp; Conditions
           </Link>
-          <Link href="/privacy-policy/" className="text-stone-600 hover:text-stone-900 transition-colors">
+          <Link href="/privacy-policy" className="text-stone-600 hover:text-stone-900 transition-colors">
             Privacy Policy
           </Link>
         </div>

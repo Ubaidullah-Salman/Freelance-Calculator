@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Freelance Invoice Template — Free PDF Generator (2026)",
@@ -18,17 +18,17 @@ export const metadata: Metadata = {
     "consultant invoice template",
   ].join(", "),
   alternates: {
-    canonical: `${SITE_URL}/guides/freelance-invoice-template/`,
+    canonical: `${SITE_URL}/guides/freelance-invoice-template`,
     languages: {
-      en: `${SITE_URL}/guides/freelance-invoice-template/`,
-      "x-default": `${SITE_URL}/guides/freelance-invoice-template/`,
+      en: `${SITE_URL}/guides/freelance-invoice-template`,
+      "x-default": `${SITE_URL}/guides/freelance-invoice-template`,
     },
   },
   openGraph: {
     title: "Freelance Invoice Template — Free PDF Generator (2026)",
     description:
       "Create a professional freelance invoice in minutes. Free, browser-only PDF generator with auto-calculated totals, partial payments, and client branding.",
-    url: `${SITE_URL}/guides/freelance-invoice-template/`,
+    url: `${SITE_URL}/guides/freelance-invoice-template`,
     type: "article",
   },
 };
@@ -40,14 +40,14 @@ export default function FreelanceInvoiceTemplateGuide() {
     headline: "Freelance Invoice Template — Free PDF Generator (2026)",
     description:
       "Complete guide to creating professional freelance invoices: what to include, how to number them, handling partial payments, and exporting to PDF — all free and browser-only.",
-    url: `${SITE_URL}/guides/freelance-invoice-template/`,
+    url: `${SITE_URL}/guides/freelance-invoice-template`,
     datePublished: "2026-11-26T00:00:00Z",
     dateModified: "2026-11-26T00:00:00Z",
     author: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
     publisher: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/freelance-invoice-template/`,
+      "@id": `${SITE_URL}/guides/freelance-invoice-template`,
     },
   };
 
@@ -56,12 +56,12 @@ export default function FreelanceInvoiceTemplateGuide() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
       {
         "@type": "ListItem",
         position: 3,
         name: "Freelance Invoice Template",
-        item: `${SITE_URL}/guides/freelance-invoice-template/`,
+        item: `${SITE_URL}/guides/freelance-invoice-template`,
       },
     ],
   };
@@ -140,7 +140,7 @@ export default function FreelanceInvoiceTemplateGuide() {
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/guides/" className="hover:text-stone-900">Guides</Link>
+        <Link href="/guides" className="hover:text-stone-900">Guides</Link>
         <span className="mx-2">›</span>
         <span className="text-stone-900">Freelance Invoice Template</span>
       </nav>
@@ -168,7 +168,7 @@ export default function FreelanceInvoiceTemplateGuide() {
           Use our free invoice generator. No sign-up, no watermarks. All data stays in your browser. Download a professional PDF in under 2 minutes.
         </p>
         <Link
-          href="/invoice-generator/"
+          href="/invoice-generator"
           className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-colors cursor-pointer"
         >
           Open Free Invoice Generator →
@@ -371,7 +371,7 @@ export default function FreelanceInvoiceTemplateGuide() {
               Ready to create your first invoice?
             </p>
             <Link
-              href="/invoice-generator/"
+              href="/invoice-generator"
               className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-colors cursor-pointer"
             >
               Open Free Invoice Generator →
@@ -423,22 +423,22 @@ export default function FreelanceInvoiceTemplateGuide() {
           <div className="grid gap-3 sm:grid-cols-2">
             {[
               {
-                href: "/invoice-generator/",
+                href: "/invoice-generator",
                 label: "Free Invoice Generator →",
                 desc: "Create and download professional PDF invoices in your browser.",
               },
               {
-                href: "/time-card-calculator/",
+                href: "/time-card-calculator",
                 label: "Time Card Calculator →",
                 desc: "Track work sessions and export a PDF timesheet to attach to your invoice.",
               },
               {
-                href: "/upwork-fee-calculator/",
+                href: "/upwork-fee-calculator",
                 label: "Upwork Fee Calculator →",
                 desc: "Calculate your net take-home after Upwork platform fees.",
               },
               {
-                href: "/guides/how-to-track-freelance-hours/",
+                href: "/guides/how-to-track-freelance-hours",
                 label: "How to Track Freelance Hours →",
                 desc: "Best practices for logging work sessions and billing clients accurately.",
               },

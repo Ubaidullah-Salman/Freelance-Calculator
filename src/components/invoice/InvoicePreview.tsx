@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { InvoiceData, InvoiceTotals } from "@/lib/invoice";
 import { CURRENCIES, formatCurrencyFromMinor } from "@/lib/invoice";
 
@@ -55,7 +56,16 @@ export default function InvoicePreview({ invoice, totals }: InvoicePreviewProps)
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             {invoice.freelancer.logoDataUrl && (
-              <img src={invoice.freelancer.logoDataUrl} alt="" className="h-10 w-auto mb-2 object-contain" />
+              <div className="relative mb-2 h-10 w-40">
+                <Image
+                  src={invoice.freelancer.logoDataUrl}
+                  alt=""
+                  fill
+                  sizes="160px"
+                  unoptimized
+                  className="object-contain object-left"
+                />
+              </div>
             )}
             <h2 className="text-2xl font-bold text-stone-900 tracking-tight">INVOICE</h2>
           </div>

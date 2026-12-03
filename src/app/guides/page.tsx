@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Freelancer Guides — Invoices, Time Tracking, Fees & Tax",
   description:
     "Free guides for freelancers: create professional invoices, track work hours, understand Upwork & Fiverr fees, convert currency, and calculate freelancer taxes.",
   alternates: {
-    canonical: `${SITE_URL}/guides/`,
+    canonical: `${SITE_URL}/guides`,
     languages: {
-      en: `${SITE_URL}/guides/`,
-      "x-default": `${SITE_URL}/guides/`,
+      en: `${SITE_URL}/guides`,
+      "x-default": `${SITE_URL}/guides`,
     },
   },
   openGraph: {
     title: "Freelancer Guides — Invoices, Time Tracking, Fees & Tax",
     description: "Free guides for freelancers: create professional invoices, track work hours, understand Upwork & Fiverr fees, convert currency, and calculate freelancer taxes.",
-    url: `${SITE_URL}/guides/`,
+    url: `${SITE_URL}/guides`,
     type: "website",
   },
 };
 
 const GUIDES = [
   {
-    href: "/guides/freelance-invoice-template/",
+    href: "/guides/freelance-invoice-template",
     badge: "Invoicing",
     badgeColor: "bg-violet-50 text-violet-800 border-violet-200",
     title: "Freelance Invoice Template — Free PDF Generator (2026)",
@@ -32,7 +32,7 @@ const GUIDES = [
     readTime: "9 min read",
   },
   {
-    href: "/guides/how-to-track-freelance-hours/",
+    href: "/guides/how-to-track-freelance-hours",
     badge: "Time Tracking",
     badgeColor: "bg-blue-50 text-blue-800 border-blue-200",
     title: "How to Track Freelance Hours: Methods, Tools & Best Practices",
@@ -40,7 +40,7 @@ const GUIDES = [
     readTime: "8 min read",
   },
   {
-    href: "/guides/upwork-fees-explained/",
+    href: "/guides/upwork-fees-explained",
     badge: "Upwork",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     title: "How Much Does Upwork Take? Complete Fee Guide 2026",
@@ -48,7 +48,7 @@ const GUIDES = [
     readTime: "7 min read",
   },
   {
-    href: "/guides/fiverr-fees-explained/",
+    href: "/guides/fiverr-fees-explained",
     badge: "Fiverr",
     badgeColor: "bg-rose-50 text-rose-800 border-rose-200",
     title: "Fiverr Fees Explained: What Fiverr Takes in 2026",
@@ -56,7 +56,7 @@ const GUIDES = [
     readTime: "6 min read",
   },
   {
-    href: "/guides/freelancer-currency-conversion/",
+    href: "/guides/freelancer-currency-conversion",
     badge: "Currency",
     badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
     title: "Freelancer Currency Conversion: Why You Get Less Than Google's Rate",
@@ -64,7 +64,7 @@ const GUIDES = [
     readTime: "8 min read",
   },
   {
-    href: "/pakistan-freelancer-tax/",
+    href: "/pakistan-freelancer-tax",
     badge: "Tax",
     badgeColor: "bg-teal-50 text-teal-800 border-teal-200",
     title: "Pakistan Freelancer Tax: FBR Section 154A Withholding Guide",
@@ -80,7 +80,7 @@ export default function GuidesIndex() {
     name: "Freelancer Guides — Fees, Tax & Currency Explained",
     description:
       "Free, detailed guides for freelancers on Upwork fees, Fiverr commissions, currency conversion, and Pakistan tax.",
-    url: `${SITE_URL}/guides/`,
+    url: `${SITE_URL}/guides`,
     hasPart: GUIDES.map((g) => ({
       "@type": "Article",
       name: g.title,
@@ -103,7 +103,7 @@ export default function GuidesIndex() {
         "@type": "ListItem",
         position: 2,
         name: "Guides",
-        item: `${SITE_URL}/guides/`,
+        item: `${SITE_URL}/guides`,
       },
     ],
   };
@@ -157,10 +157,10 @@ export default function GuidesIndex() {
         <h2 className="text-sm font-bold text-stone-900 mb-4">Quick Calculators</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            { href: "/upwork-fee-calculator/", title: "Upwork Fee Calculator", desc: "Instant take-home from any Upwork contract." },
-            { href: "/fiverr-fee-calculator/", title: "Fiverr Fee Calculator", desc: "Calculate net earnings after Fiverr's 20% cut." },
-            { href: "/usd-to-pkr-calculator/", title: "Currency Converter", desc: "USD to PKR, INR, PHP and more at your bank rate." },
-            { href: "/pakistan-freelancer-tax/", title: "Pakistan Tax Calculator", desc: "FBR Section 154A withholding on remittances." },
+            { href: "/upwork-fee-calculator", title: "Upwork Fee Calculator", desc: "Instant take-home from any Upwork contract." },
+            { href: "/fiverr-fee-calculator", title: "Fiverr Fee Calculator", desc: "Calculate net earnings after Fiverr's 20% cut." },
+            { href: "/usd-to-pkr-calculator", title: "Currency Converter", desc: "USD to PKR, INR, PHP and more at your bank rate." },
+            { href: "/pakistan-freelancer-tax", title: "Pakistan Tax Calculator", desc: "FBR Section 154A withholding on remittances." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="rounded-lg border border-stone-200 bg-stone-50/70 p-3 hover:bg-white hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">{c.title} →</p>

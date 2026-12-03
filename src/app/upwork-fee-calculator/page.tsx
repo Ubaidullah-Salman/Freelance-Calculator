@@ -7,24 +7,24 @@ import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Upwork Fee Calculator (2026) — Calculate Exact Take-Home",
   description:
     "Calculate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts.",
   alternates: {
-    canonical: `${SITE_URL}/upwork-fee-calculator/`,
+    canonical: `${SITE_URL}/upwork-fee-calculator`,
     languages: {
-      en: `${SITE_URL}/upwork-fee-calculator/`,
-      "x-default": `${SITE_URL}/upwork-fee-calculator/`,
+      en: `${SITE_URL}/upwork-fee-calculator`,
+      "x-default": `${SITE_URL}/upwork-fee-calculator`,
     },
   },
   openGraph: {
     title: "Upwork Fee Calculator (2026) — Calculate Exact Take-Home",
     description:
       "Calculate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts.",
-    url: `${SITE_URL}/upwork-fee-calculator/`,
+    url: `${SITE_URL}/upwork-fee-calculator`,
     type: "website",
   },
 };
@@ -58,7 +58,7 @@ export default function UpworkPage() {
       <WebApplicationSchema
         name="Upwork Fee Calculator"
         description="Calculate net freelance earnings after Upwork's 0% to 15% per-contract service fees, bonus deductions, and local currency conversion."
-        url={`${SITE_URL}/upwork-fee-calculator/`}
+        url={`${SITE_URL}/upwork-fee-calculator`}
       />
 
       {/* Header */}
@@ -188,7 +188,7 @@ export default function UpworkPage() {
                 </p>
               </div>
               <Link
-                href="/guides/upwork-fees-explained/"
+                href="/guides/upwork-fees-explained"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-emerald-800 transition-colors shrink-0"
               >
                 Read Upwork Guide →
@@ -205,22 +205,22 @@ export default function UpworkPage() {
       <RelatedLinks
         links={[
           {
-            href: "/fiverr-fee-calculator/",
+            href: "/fiverr-fee-calculator",
             label: "Fiverr Fees",
             description: "Calculate what you keep after Fiverr's 20% flat commission",
           },
           {
-            href: "/usd-to-pkr-calculator/",
+            href: "/usd-to-pkr-calculator",
             label: "Currency Converter",
             description: "Convert net USD earnings into local currencies (PKR, INR, PHP, EUR, GBP)",
           },
           {
-            href: "/pakistan-freelancer-tax/",
+            href: "/pakistan-freelancer-tax",
             label: "Pakistan Tax",
             description: "Calculate export withholding tax under FBR Section 154A",
           },
           {
-            href: "/guides/upwork-fees-explained/",
+            href: "/guides/upwork-fees-explained",
             label: "Upwork Fees Explained",
             description: "Complete guide to Upwork's current 0%–15% fee structure",
           },

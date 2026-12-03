@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "About Us — Free Financial Tools for Freelancers",
   description:
     "Learn about FreelanceCalc and our mission to provide private, accurate financial fee calculators for freelancers worldwide.",
   alternates: {
-    canonical: `${SITE_URL}/about/`,
+    canonical: `${SITE_URL}/about`,
     languages: {
-      en: `${SITE_URL}/about/`,
-      "x-default": `${SITE_URL}/about/`,
+      en: `${SITE_URL}/about`,
+      "x-default": `${SITE_URL}/about`,
     },
   },
   openGraph: {
     title: "About Us — Free Financial Tools for Freelancers",
     description: "Learn about FreelanceCalc and our mission to provide private, accurate financial fee calculators for freelancers worldwide.",
-    url: `${SITE_URL}/about/`,
+    url: `${SITE_URL}/about`,
     type: "website",
   },
 };
@@ -115,13 +115,13 @@ export default function AboutPage() {
           Explore All Calculators →
         </Link>
         <Link
-          href="/contact/"
+          href="/contact"
           className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
         >
           Contact Us
         </Link>
         <Link
-          href="/privacy-policy/"
+          href="/privacy-policy"
           className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors"
         >
           Privacy Policy

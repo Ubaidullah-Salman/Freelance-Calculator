@@ -7,24 +7,24 @@ import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Fiverr Fee Calculator (2026) — 20% Fee & Take-Home Pay",
   description:
     "Calculate net earnings after Fiverr's 20% cut on orders, extras, and tips. Includes reverse pricing formulas and payout fees.",
   alternates: {
-    canonical: `${SITE_URL}/fiverr-fee-calculator/`,
+    canonical: `${SITE_URL}/fiverr-fee-calculator`,
     languages: {
-      en: `${SITE_URL}/fiverr-fee-calculator/`,
-      "x-default": `${SITE_URL}/fiverr-fee-calculator/`,
+      en: `${SITE_URL}/fiverr-fee-calculator`,
+      "x-default": `${SITE_URL}/fiverr-fee-calculator`,
     },
   },
   openGraph: {
     title: "Fiverr Fee Calculator (2026) — 20% Fee & Take-Home Pay",
     description:
       "Calculate net earnings after Fiverr's 20% cut on orders, extras, and tips. Includes reverse pricing formulas and payout fees.",
-    url: `${SITE_URL}/fiverr-fee-calculator/`,
+    url: `${SITE_URL}/fiverr-fee-calculator`,
     type: "website",
   },
 };
@@ -58,7 +58,7 @@ export default function FiverrPage() {
       <WebApplicationSchema
         name="Fiverr Fee Calculator"
         description="Calculate exact seller take-home pay after Fiverr's 20% commission across orders, extras, tips, and withdrawal methods."
-        url={`${SITE_URL}/fiverr-fee-calculator/`}
+        url={`${SITE_URL}/fiverr-fee-calculator`}
       />
 
       {/* Header */}
@@ -210,7 +210,7 @@ export default function FiverrPage() {
                 </p>
               </div>
               <Link
-                href="/guides/fiverr-fees-explained/"
+                href="/guides/fiverr-fees-explained"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-800 transition-colors shrink-0"
               >
                 Read Fiverr Guide →
@@ -227,22 +227,22 @@ export default function FiverrPage() {
       <RelatedLinks
         links={[
           {
-            href: "/upwork-fee-calculator/",
+            href: "/upwork-fee-calculator",
             label: "Upwork Fees",
             description: "Calculate Upwork's 0%–15% per-contract fee",
           },
           {
-            href: "/usd-to-pkr-calculator/",
+            href: "/usd-to-pkr-calculator",
             label: "Currency Converter",
             description: "Convert net USD earnings into local currencies (PKR, INR, PHP, EUR, GBP)",
           },
           {
-            href: "/pakistan-freelancer-tax/",
+            href: "/pakistan-freelancer-tax",
             label: "Pakistan Tax",
             description: "Calculate withholding tax under FBR Section 154A",
           },
           {
-            href: "/guides/fiverr-fees-explained/",
+            href: "/guides/fiverr-fees-explained",
             label: "Fiverr Fees Explained",
             description: "Complete guide to Fiverr's 20% seller fee on gigs, extras, and tips",
           },

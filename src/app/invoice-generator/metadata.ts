@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Free Invoice Generator — Create & Download PDF Invoices",
@@ -19,17 +19,17 @@ export const metadata: Metadata = {
     "consultant invoice",
   ].join(", "),
   alternates: {
-    canonical: `${SITE_URL}/invoice-generator/`,
+    canonical: `${SITE_URL}/invoice-generator`,
     languages: {
-      en: `${SITE_URL}/invoice-generator/`,
-      "x-default": `${SITE_URL}/invoice-generator/`,
+      en: `${SITE_URL}/invoice-generator`,
+      "x-default": `${SITE_URL}/invoice-generator`,
     },
   },
   openGraph: {
     title: "Free Invoice Generator — Create & Download PDF Invoices",
     description:
       "Create professional PDF invoices free in your browser. Customizable branding, auto-calculated totals, partial payments, and local draft storage.",
-    url: `${SITE_URL}/invoice-generator/`,
+    url: `${SITE_URL}/invoice-generator`,
     type: "website",
     images: [
       {

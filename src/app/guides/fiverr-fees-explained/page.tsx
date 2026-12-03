@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Fiverr Fees Explained: What Fiverr Takes in 2026?",
   description:
     "Complete guide to Fiverr's 20% seller fee on gigs, extras, and tips. Learn what you keep and how to calculate your net earnings.",
   alternates: {
-    canonical: `${SITE_URL}/guides/fiverr-fees-explained/`,
+    canonical: `${SITE_URL}/guides/fiverr-fees-explained`,
     languages: {
-      en: `${SITE_URL}/guides/fiverr-fees-explained/`,
-      "x-default": `${SITE_URL}/guides/fiverr-fees-explained/`,
+      en: `${SITE_URL}/guides/fiverr-fees-explained`,
+      "x-default": `${SITE_URL}/guides/fiverr-fees-explained`,
     },
   },
   openGraph: {
     title: "Fiverr Fees Explained: What Fiverr Takes in 2026?",
     description: "Complete guide to Fiverr's 20% seller fee on gigs, extras, and tips. Learn what you keep and how to calculate your net earnings.",
-    url: `${SITE_URL}/guides/fiverr-fees-explained/`,
+    url: `${SITE_URL}/guides/fiverr-fees-explained`,
     type: "article",
   },
 };
@@ -29,7 +29,7 @@ export default function FiverrFeesGuide() {
     headline: "Fiverr Fees Explained: What Does Fiverr Take in 2026?",
     description:
       "Complete breakdown of Fiverr's 20% seller commission — on base orders, extras, tips, and custom offers. Learn what you actually keep and how to calculate your real take-home pay on Fiverr.",
-    url: `${SITE_URL}/guides/fiverr-fees-explained/`,
+    url: `${SITE_URL}/guides/fiverr-fees-explained`,
     datePublished: "2026-10-31T00:00:00Z",
     dateModified: "2026-11-08T00:00:00Z",
     author: {
@@ -44,7 +44,7 @@ export default function FiverrFeesGuide() {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/fiverr-fees-explained/`,
+      "@id": `${SITE_URL}/guides/fiverr-fees-explained`,
     },
   };
 
@@ -68,7 +68,7 @@ export default function FiverrFeesGuide() {
         "@type": "ListItem",
         position: 3,
         name: "Fiverr Fees Explained",
-        item: `${SITE_URL}/guides/fiverr-fees-explained/`,
+        item: `${SITE_URL}/guides/fiverr-fees-explained`,
       },
     ],
   };
@@ -131,7 +131,7 @@ export default function FiverrFeesGuide() {
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/guides/" className="hover:text-stone-900">Guides</Link>
+        <Link href="/guides" className="hover:text-stone-900">Guides</Link>
         <span className="mx-2">›</span>
         <span className="text-stone-900">Fiverr Fees Explained</span>
       </nav>
@@ -342,7 +342,7 @@ export default function FiverrFeesGuide() {
               Use our Fiverr Fee Calculator to instantly see your exact take-home from any Fiverr order, including combined gig + extras + tip scenarios.
             </p>
             <Link
-              href="/fiverr-fee-calculator/"
+              href="/fiverr-fee-calculator"
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 transition-colors"
             >
               Open Fiverr Fee Calculator →
@@ -350,11 +350,11 @@ export default function FiverrFeesGuide() {
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <Link href="/guides/upwork-fees-explained/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/guides/upwork-fees-explained" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Upwork Fees Explained →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">Complete guide to Upwork&apos;s current 0%–15% fee structure.</p>
             </Link>
-            <Link href="/guides/freelancer-currency-conversion/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/guides/freelancer-currency-conversion" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Currency Conversion Guide →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">How currency conversion affects your final local bank deposit.</p>
             </Link>

@@ -6,7 +6,7 @@ import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import RelatedLinks from "@/components/ui/RelatedLinks";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 const InvoiceProvider = dynamic(
   () => import("@/components/invoice/InvoicePageClient").then((m) => m.InvoiceProvider),
@@ -86,7 +86,7 @@ export default function InvoiceGeneratorPage() {
         "@type": "ListItem",
         position: 2,
         name: "Invoice Generator",
-        item: `${SITE_URL}/invoice-generator/`,
+        item: `${SITE_URL}/invoice-generator`,
       },
     ],
   };
@@ -109,7 +109,7 @@ export default function InvoiceGeneratorPage() {
       <WebApplicationSchema
         name="FreelanceCalc Invoice Generator"
         description="Free professional invoice generator for freelancers. Create PDF invoices with customizable branding, line items, discount, tax, and partial payments."
-        url={`${SITE_URL}/invoice-generator/`}
+        url={`${SITE_URL}/invoice-generator`}
       />
       <script
         type="application/ld+json"
@@ -140,11 +140,11 @@ export default function InvoiceGeneratorPage() {
         </h1>
         <p className="mt-2.5 max-w-3xl text-base text-stone-600 sm:text-lg leading-relaxed">
           Create professional PDF invoices in minutes. Customize your branding, add line items with decimal quantities, apply discounts and taxes, and download print-ready invoices. All data stays in your browser. Need to track hourly work first? Use our{" "}
-          <Link href="/time-card-calculator/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+          <Link href="/time-card-calculator" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
             Time Card Calculator
           </Link>{" "}
           or read our{" "}
-          <Link href="/guides/freelance-invoice-template/" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
+          <Link href="/guides/freelance-invoice-template" className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-800">
             Freelance Invoice Template Guide
           </Link>
           .
@@ -248,7 +248,7 @@ export default function InvoiceGeneratorPage() {
             <h3 className="font-semibold text-stone-900">2. Itemize Deliverables or Hours</h3>
             <p className="mt-1.5 text-stone-600 leading-relaxed">
               Add line items with clear descriptions, decimal quantities (e.g., 12.5 hours), and unit rates. Track sessions beforehand with our{" "}
-              <Link href="/time-card-calculator/" className="text-emerald-700 underline">
+              <Link href="/time-card-calculator" className="text-emerald-700 underline">
                 Time Card Calculator
               </Link>
               .
@@ -270,15 +270,15 @@ export default function InvoiceGeneratorPage() {
 
         <p className="text-xs text-stone-600 leading-relaxed border-t border-stone-100 pt-4">
           Billing international clients? Estimate bank exchange payouts with our{" "}
-          <Link href="/usd-to-pkr-calculator/" className="text-emerald-700 font-medium underline">
+          <Link href="/usd-to-pkr-calculator" className="text-emerald-700 font-medium underline">
             Freelance Currency Converter
           </Link>{" "}
           or check net platform payouts with the{" "}
-          <Link href="/upwork-fee-calculator/" className="text-emerald-700 font-medium underline">
+          <Link href="/upwork-fee-calculator" className="text-emerald-700 font-medium underline">
             Upwork Fee Calculator
           </Link>{" "}
           and{" "}
-          <Link href="/fiverr-fee-calculator/" className="text-emerald-700 font-medium underline">
+          <Link href="/fiverr-fee-calculator" className="text-emerald-700 font-medium underline">
             Fiverr Fee Calculator
           </Link>
           .
@@ -330,17 +330,17 @@ export default function InvoiceGeneratorPage() {
         title="Related Guides & Tools"
         links={[
           {
-            href: "/guides/freelance-invoice-template/",
+            href: "/guides/freelance-invoice-template",
             label: "Freelance Invoice Template Guide",
             description: "What to include, invoice numbering, and payment terms.",
           },
           {
-            href: "/time-card-calculator/",
+            href: "/time-card-calculator",
             label: "Time Card Calculator",
             description: "Track billable hours and export PDF/CSV timesheets.",
           },
           {
-            href: "/upwork-fee-calculator/",
+            href: "/upwork-fee-calculator",
             label: "Upwork Fee Calculator",
             description: "Calculate exact take-home pay after platform fees.",
           },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "Freelance Fee Calculator (2026) — Upwork & Fiverr Fees",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 const PLATFORM_TOOLS = [
   {
-    href: "/upwork-fee-calculator/",
+    href: "/upwork-fee-calculator",
     badge: "Upwork",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     fee: "0% to 15% sliding",
@@ -41,7 +41,7 @@ const PLATFORM_TOOLS = [
     id: "tool-card-upwork",
   },
   {
-    href: "/fiverr-fee-calculator/",
+    href: "/fiverr-fee-calculator",
     badge: "Fiverr",
     badgeColor: "bg-green-50 text-green-800 border-green-200",
     fee: "20% flat seller cut",
@@ -56,7 +56,7 @@ const PLATFORM_TOOLS = [
     id: "tool-card-fiverr",
   },
   {
-    href: "/usd-to-pkr-calculator/",
+    href: "/usd-to-pkr-calculator",
     badge: "Currency",
     badgeColor: "bg-blue-50 text-blue-800 border-blue-200",
     fee: "9 Currencies",
@@ -71,7 +71,7 @@ const PLATFORM_TOOLS = [
     id: "tool-card-usd-pkr",
   },
   {
-    href: "/invoice-generator/",
+    href: "/invoice-generator",
     badge: "New",
     badgeColor: "bg-orange-50 text-orange-800 border-orange-200",
     fee: "Free / Private",
@@ -86,7 +86,7 @@ const PLATFORM_TOOLS = [
     id: "tool-card-invoice",
   },
   {
-    href: "/time-card-calculator/",
+    href: "/time-card-calculator",
     badge: "Time Card",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     fee: "Hours & Overtime",
@@ -104,7 +104,7 @@ const PLATFORM_TOOLS = [
 
 const TAX_TOOLS = [
   {
-    href: "/pakistan-freelancer-tax/",
+    href: "/pakistan-freelancer-tax",
     badge: "🇵🇰 Pakistan",
     badgeColor: "bg-teal-50 text-teal-800 border-teal-200",
     fee: "FBR Section 154A",
@@ -122,7 +122,7 @@ const TAX_TOOLS = [
 
 const FEATURED_GUIDES = [
   {
-    href: "/guides/upwork-fees-explained/",
+    href: "/guides/upwork-fees-explained",
     badge: "Upwork Guide",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     title: "How Much Does Upwork Take? Complete Fee Guide (2026)",
@@ -130,7 +130,7 @@ const FEATURED_GUIDES = [
     readTime: "7 min read",
   },
   {
-    href: "/guides/fiverr-fees-explained/",
+    href: "/guides/fiverr-fees-explained",
     badge: "Fiverr Guide",
     badgeColor: "bg-blue-50 text-blue-800 border-blue-200",
     title: "Fiverr Fees Explained: What Fiverr Takes from Earnings",
@@ -138,7 +138,7 @@ const FEATURED_GUIDES = [
     readTime: "6 min read",
   },
   {
-    href: "/guides/freelancer-currency-conversion/",
+    href: "/guides/freelancer-currency-conversion",
     badge: "Currency Guide",
     badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
     title: "Currency Conversion: Why You Get Less Than Google Rates",
@@ -175,7 +175,7 @@ export default function HomePage() {
           Know your real freelance earnings.
         </h1>
         <p className="mt-2.5 max-w-2xl text-base text-stone-600 sm:text-lg leading-relaxed">
-          See exactly how much hits your bank account after platform commissions, withdrawal fees, exchange rates, and taxes. <Link href="/guides/" className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Browse all guides</Link> to learn the complete breakdown for each platform.
+          See exactly how much hits your bank account after platform commissions, withdrawal fees, exchange rates, and taxes. <Link href="/guides" className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Browse all guides</Link> to learn the complete breakdown for each platform.
         </p>
 
         {/* Feature Badges */}
@@ -327,7 +327,7 @@ export default function HomePage() {
             In-Depth Freelancer Guides
           </h2>
           <Link
-            href="/guides/"
+            href="/guides"
             className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
           >
             View all guides →

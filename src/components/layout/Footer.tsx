@@ -1,29 +1,29 @@
 import Link from "next/link";
 
 const TOOL_LINKS = [
-  { href: "/upwork-fee-calculator/", label: "Upwork Fees" },
-  { href: "/fiverr-fee-calculator/", label: "Fiverr Fees" },
-  { href: "/usd-to-pkr-calculator/", label: "Currency Converter" },
-  { href: "/pakistan-freelancer-tax/", label: "Pakistan Tax" },
-  { href: "/time-card-calculator/", label: "Time Card Calculator" },
-  { href: "/invoice-generator/", label: "Invoice Generator" },
+  { href: "/upwork-fee-calculator", label: "Upwork Fees" },
+  { href: "/fiverr-fee-calculator", label: "Fiverr Fees" },
+  { href: "/usd-to-pkr-calculator", label: "Currency Converter" },
+  { href: "/pakistan-freelancer-tax", label: "Pakistan Tax" },
+  { href: "/time-card-calculator", label: "Time Card Calculator" },
+  { href: "/invoice-generator", label: "Invoice Generator" },
 ];
 
 const GUIDE_LINKS = [
-  { href: "/guides/", label: "All Guides" },
-  { href: "/guides/freelance-invoice-template/", label: "Invoice Template Guide" },
-  { href: "/guides/how-to-track-freelance-hours/", label: "Track Freelance Hours" },
-  { href: "/guides/upwork-fees-explained/", label: "Upwork Fee Guide" },
-  { href: "/guides/fiverr-fees-explained/", label: "Fiverr Fees Explained" },
-  { href: "/guides/freelancer-currency-conversion/", label: "Currency Conversion" },
+  { href: "/guides", label: "All Guides" },
+  { href: "/guides/freelance-invoice-template", label: "Invoice Template Guide" },
+  { href: "/guides/how-to-track-freelance-hours", label: "Track Freelance Hours" },
+  { href: "/guides/upwork-fees-explained", label: "Upwork Fee Guide" },
+  { href: "/guides/fiverr-fees-explained", label: "Fiverr Fees Explained" },
+  { href: "/guides/freelancer-currency-conversion", label: "Currency Conversion" },
 ];
 
 const LEGAL_LINKS = [
-  { href: "/about/", label: "About Us" },
-  { href: "/contact/", label: "Contact Us" },
-  { href: "/disclaimer/", label: "Disclaimer" },
-  { href: "/privacy-policy/", label: "Privacy Policy" },
-  { href: "/terms/", label: "Terms & Conditions" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/disclaimer", label: "Disclaimer" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms & Conditions" },
 ];
 
 export default function Footer() {

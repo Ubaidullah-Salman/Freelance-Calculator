@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "How Much Does Upwork Take? Complete Fee Guide 2026",
   description: "Complete breakdown of Upwork's 0%–15% service fees. Learn how fees are calculated, 0% contract rules, and take-home pay tips.",
   alternates: {
-    canonical: `${SITE_URL}/guides/upwork-fees-explained/`,
+    canonical: `${SITE_URL}/guides/upwork-fees-explained`,
     languages: {
-      en: `${SITE_URL}/guides/upwork-fees-explained/`,
-      "x-default": `${SITE_URL}/guides/upwork-fees-explained/`,
+      en: `${SITE_URL}/guides/upwork-fees-explained`,
+      "x-default": `${SITE_URL}/guides/upwork-fees-explained`,
     },
   },
   openGraph: {
     title: "How Much Does Upwork Take? Complete Fee Guide 2026",
     description: "Complete breakdown of Upwork's 0%–15% service fees. Learn how fees are calculated, 0% contract rules, and take-home pay tips.",
-    url: `${SITE_URL}/guides/upwork-fees-explained/`,
+    url: `${SITE_URL}/guides/upwork-fees-explained`,
     type: "article",
   },
 };
@@ -28,7 +28,7 @@ export default function UpworkFeesGuide() {
     headline: "How Much Does Upwork Take? Complete Fee Guide 2026",
     description:
       "Detailed breakdown of Upwork's current 0%–15% service fee structure. Learn exactly how Upwork fees are calculated, which contract types pay 0%, and how to maximize your take-home pay.",
-    url: `${SITE_URL}/guides/upwork-fees-explained/`,
+    url: `${SITE_URL}/guides/upwork-fees-explained`,
     datePublished: "2026-10-31T00:00:00Z",
     dateModified: "2026-11-08T00:00:00Z",
     author: {
@@ -43,7 +43,7 @@ export default function UpworkFeesGuide() {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/upwork-fees-explained/`,
+      "@id": `${SITE_URL}/guides/upwork-fees-explained`,
     },
   };
 
@@ -67,7 +67,7 @@ export default function UpworkFeesGuide() {
         "@type": "ListItem",
         position: 3,
         name: "Upwork Fees Explained",
-        item: `${SITE_URL}/guides/upwork-fees-explained/`,
+        item: `${SITE_URL}/guides/upwork-fees-explained`,
       },
     ],
   };
@@ -130,7 +130,7 @@ export default function UpworkFeesGuide() {
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/guides/" className="hover:text-stone-900">Guides</Link>
+        <Link href="/guides" className="hover:text-stone-900">Guides</Link>
         <span className="mx-2">›</span>
         <span className="text-stone-900">Upwork Fees Explained</span>
       </nav>
@@ -280,7 +280,7 @@ export default function UpworkFeesGuide() {
               Use our free Upwork Fee Calculator to instantly see your exact take-home pay — including optional bonus deductions and local currency conversion at your bank&apos;s specific exchange rate.
             </p>
             <Link
-              href="/upwork-fee-calculator/"
+              href="/upwork-fee-calculator"
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 transition-colors"
             >
               Open Upwork Fee Calculator →
@@ -320,19 +320,19 @@ export default function UpworkFeesGuide() {
         <section className="border-t border-stone-200 pt-6">
           <h2 className="text-base font-bold text-stone-900 mb-3">Related Calculators & Guides</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Link href="/fiverr-fee-calculator/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/fiverr-fee-calculator" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Fiverr Fee Calculator →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">Calculate what you keep after Fiverr&apos;s 20% seller commission.</p>
             </Link>
-            <Link href="/usd-to-pkr-calculator/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/usd-to-pkr-calculator" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Currency Converter →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">Convert your USD Upwork earnings to local currency at your real bank rate.</p>
             </Link>
-            <Link href="/guides/fiverr-fees-explained/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/guides/fiverr-fees-explained" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Fiverr Fees Explained →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">Complete guide to Fiverr&apos;s 20% seller commission, extras, and tips.</p>
             </Link>
-            <Link href="/guides/freelancer-currency-conversion/" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
+            <Link href="/guides/freelancer-currency-conversion" className="rounded-lg border border-stone-200 bg-white p-3 hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">Currency Conversion for Freelancers →</p>
               <p className="text-[11px] text-stone-500 mt-0.5">Why your bank rate matters more than Google&apos;s exchange rate.</p>
             </Link>

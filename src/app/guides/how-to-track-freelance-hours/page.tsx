@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.freelancecalc.app";
+const SITE_URL = "https://www.freelancecalc.app";
 
 export const metadata: Metadata = {
   title: "How to Track Freelance Hours — Free Time Card Guide (2026)",
@@ -18,17 +18,17 @@ export const metadata: Metadata = {
     "how to bill hours as a freelancer",
   ].join(", "),
   alternates: {
-    canonical: `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+    canonical: `${SITE_URL}/guides/how-to-track-freelance-hours`,
     languages: {
-      en: `${SITE_URL}/guides/how-to-track-freelance-hours/`,
-      "x-default": `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+      en: `${SITE_URL}/guides/how-to-track-freelance-hours`,
+      "x-default": `${SITE_URL}/guides/how-to-track-freelance-hours`,
     },
   },
   openGraph: {
     title: "How to Track Freelance Hours — Free Time Card Guide (2026)",
     description:
       "Best methods for tracking freelance work hours accurately. Free browser-based time card with PDF and CSV export — no sign-up required.",
-    url: `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+    url: `${SITE_URL}/guides/how-to-track-freelance-hours`,
     type: "article",
   },
 };
@@ -40,14 +40,14 @@ export default function HowToTrackFreelanceHoursGuide() {
     headline: "How to Track Freelance Hours — Free Time Card Guide (2026)",
     description:
       "Complete guide to tracking freelance work hours: choosing a method, handling breaks and overtime, billing clients accurately, and exporting professional timesheets.",
-    url: `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+    url: `${SITE_URL}/guides/how-to-track-freelance-hours`,
     datePublished: "2026-11-26T00:00:00Z",
     dateModified: "2026-11-26T00:00:00Z",
     author: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
     publisher: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+      "@id": `${SITE_URL}/guides/how-to-track-freelance-hours`,
     },
   };
 
@@ -56,12 +56,12 @@ export default function HowToTrackFreelanceHoursGuide() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
       {
         "@type": "ListItem",
         position: 3,
         name: "How to Track Freelance Hours",
-        item: `${SITE_URL}/guides/how-to-track-freelance-hours/`,
+        item: `${SITE_URL}/guides/how-to-track-freelance-hours`,
       },
     ],
   };
@@ -132,7 +132,7 @@ export default function HowToTrackFreelanceHoursGuide() {
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/guides/" className="hover:text-stone-900">Guides</Link>
+        <Link href="/guides" className="hover:text-stone-900">Guides</Link>
         <span className="mx-2">›</span>
         <span className="text-stone-900">How to Track Freelance Hours</span>
       </nav>
@@ -160,7 +160,7 @@ export default function HowToTrackFreelanceHoursGuide() {
           Use our browser-based time card calculator. Log your work sessions, breaks, and hourly rate — then export a professional PDF or CSV timesheet. No sign-up. 100% private.
         </p>
         <Link
-          href="/time-card-calculator/"
+          href="/time-card-calculator"
           className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800 transition-colors cursor-pointer"
         >
           Open Free Time Card Calculator →
@@ -329,7 +329,7 @@ export default function HowToTrackFreelanceHoursGuide() {
               Log your sessions in our free time card calculator and download a formatted PDF or CSV timesheet to attach to your invoice. All data stays in your browser.
             </p>
             <Link
-              href="/time-card-calculator/"
+              href="/time-card-calculator"
               className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800 transition-colors cursor-pointer"
             >
               Open Time Card Calculator →
@@ -377,22 +377,22 @@ export default function HowToTrackFreelanceHoursGuide() {
           <div className="grid gap-3 sm:grid-cols-2">
             {[
               {
-                href: "/time-card-calculator/",
+                href: "/time-card-calculator",
                 label: "Free Time Card Calculator →",
                 desc: "Log work sessions, breaks, and overtime. Export PDF or CSV timesheet.",
               },
               {
-                href: "/invoice-generator/",
+                href: "/invoice-generator",
                 label: "Free Invoice Generator →",
                 desc: "Turn your tracked hours into a professional PDF invoice.",
               },
               {
-                href: "/upwork-fee-calculator/",
+                href: "/upwork-fee-calculator",
                 label: "Upwork Fee Calculator →",
                 desc: "Calculate your net take-home after Upwork platform fees.",
               },
               {
-                href: "/guides/freelance-invoice-template/",
+                href: "/guides/freelance-invoice-template",
                 label: "Freelance Invoice Template Guide →",
                 desc: "What to include on a professional invoice and how to number them.",
               },
