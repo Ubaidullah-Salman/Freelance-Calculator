@@ -1,27 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NAV_LINKS = [
+const CALCULATOR_LINKS = [
   {
     href: "/payout-planner",
     label: "Payout Planner",
-    tag: "New",
+    tag: "End-to-End",
     icon: (
       <svg className="h-4 w-4 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M3 7h18M5 3v4m14-4v4M5 11h4m-4 4h4m-4 4h4m5-8h5m-5 4h5m-5 4h5" />
-      </svg>
-    ),
-  },
-  {
-    href: "/time-card-calculator",
-    label: "Time Card",
-    tag: "Track",
-    icon: (
-      <svg className="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
   },
@@ -66,13 +56,16 @@ const NAV_LINKS = [
       </svg>
     ),
   },
+];
+
+const PRIMARY_NAV_LINKS = [
   {
-    href: "/guides",
-    label: "Guides",
-    tag: "Learn",
+    href: "/time-card-calculator",
+    label: "Time Card",
+    tag: "Track",
     icon: (
-      <svg className="h-4 w-4 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      <svg className="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
   },
@@ -85,12 +78,47 @@ const NAV_LINKS = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
-  }
+  },
+  {
+    href: "/guides",
+    label: "Guides",
+    tag: "Learn",
+    icon: (
+      <svg className="h-4 w-4 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+    ),
+  },
 ];
+
+const NAV_LINKS = [...CALCULATOR_LINKS, ...PRIMARY_NAV_LINKS];
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [calculatorsOpen, setCalculatorsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLLIElement>(null);
+
+  const isCalculatorActive = CALCULATOR_LINKS.some((item) => pathname === item.href);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setCalculatorsOpen(false);
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setCalculatorsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-white/95 backdrop-blur-md transition-all">
@@ -137,7 +165,68 @@ export default function Header() {
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 lg:flex">
           <ul className="flex items-center gap-1 rounded-full bg-stone-100/80 p-1 border border-stone-200/60">
-            {NAV_LINKS.map(({ href, label }) => {
+            <li ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setCalculatorsOpen((open) => !open)}
+                aria-expanded={calculatorsOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                  isCalculatorActive
+                    ? "bg-white text-stone-900 shadow-xs border border-stone-200/80 font-semibold"
+                    : "text-stone-600 hover:text-stone-950 hover:bg-white/60"
+                }`}
+              >
+                <span>Calculators</span>
+                <svg
+                  className={`h-3.5 w-3.5 transition-transform ${calculatorsOpen ? "rotate-180" : ""}`}
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </button>
+
+              {calculatorsOpen && (
+                <div
+                  role="menu"
+                  aria-label="Freelance calculators"
+                  className="absolute left-0 top-full mt-2 w-64 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg z-50"
+                >
+                  {CALCULATOR_LINKS.map(({ href, label, tag, icon }) => {
+                    const isActive = pathname === href;
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        role="menuitem"
+                        onClick={() => setCalculatorsOpen(false)}
+                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors ${
+                          isActive
+                            ? "bg-emerald-50 text-emerald-900 font-semibold"
+                            : "text-stone-700 hover:bg-stone-50 hover:text-stone-950"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          {icon}
+                          <span>{label}</span>
+                        </span>
+                        <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-stone-600">
+                          {tag}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </li>
+
+            {PRIMARY_NAV_LINKS.map(({ href, label }) => {
               const isActive = pathname === href;
               return (
                 <li key={href}>

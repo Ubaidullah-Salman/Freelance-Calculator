@@ -480,7 +480,7 @@ export default function PayoutPlanner() {
               label={`Your rate (${form.targetCurrency} per USD)`}
               type="number"
               min="0.0001"
-              step="0.01"
+              step="any"
               value={form.exchangeRate}
               onChange={(event) => updateForm("exchangeRate", event.target.value)}
               helpText="Use a provider quote or statement; this is not live FX data."
@@ -671,18 +671,18 @@ export default function PayoutPlanner() {
             {savedScenarios.map((scenario) => (
               <li key={scenario.id} className="flex items-center justify-between gap-3 py-2">
                 <span className="truncate text-sm text-stone-800">{scenario.name}</span>
-                <div className="flex shrink-0 gap-3">
+                <div className="flex shrink-0 gap-2">
                   <button
                     type="button"
                     onClick={() => loadScenario(scenario)}
-                    className="text-sm font-medium text-emerald-800 underline underline-offset-2"
+                    className="min-h-[40px] sm:min-h-0 px-2 py-1 text-sm font-medium text-emerald-800 underline underline-offset-2 cursor-pointer"
                   >
                     Load
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteScenario(scenario.id)}
-                    className="text-sm font-medium text-rose-700 underline underline-offset-2"
+                    className="min-h-[40px] sm:min-h-0 px-2 py-1 text-sm font-medium text-rose-700 underline underline-offset-2 cursor-pointer"
                   >
                     Delete
                   </button>
