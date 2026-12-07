@@ -228,6 +228,7 @@ export default function GuidesIndex() {
         <h2 className="text-sm font-bold text-stone-900 mb-4">Quick Calculators</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
+            { href: "/payout-planner", title: "Freelance Payout Planner", desc: "Estimate take-home after platform and provider fees." },
             { href: "/upwork-fee-calculator", title: "Upwork Fee Calculator", desc: "Instant take-home from any Upwork contract." },
             { href: "/fiverr-fee-calculator", title: "Fiverr Fee Calculator", desc: "Calculate net earnings after Fiverr's 20% cut." },
             { href: "/usd-to-pkr-calculator", title: "Currency Converter", desc: "USD to PKR, INR, PHP and more at your bank rate." },

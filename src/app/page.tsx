@@ -26,6 +26,21 @@ export const metadata: Metadata = {
 
 const PLATFORM_TOOLS = [
   {
+    href: "/payout-planner",
+    badge: "New",
+    badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
+    fee: "Fees → Payout",
+    title: "Freelance Payout Planner",
+    subtitle: "Combine platform fees, withdrawal costs, and your exchange rate in one take-home estimate.",
+    features: [
+      "Upwork and Fiverr payout estimates",
+      "Save scenarios locally or share an input link",
+      "Download a CSV breakdown",
+    ],
+    cta: "Plan Your Payout",
+    id: "tool-card-payout-planner",
+  },
+  {
     href: "/upwork-fee-calculator",
     badge: "Upwork",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
@@ -418,4 +433,3 @@ export default function HomePage() {
     </main>
   );
 }
-

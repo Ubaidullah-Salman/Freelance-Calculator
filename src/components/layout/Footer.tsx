@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const TOOL_LINKS = [
+  { href: "/payout-planner", label: "Freelance Payout Planner" },
   { href: "/upwork-fee-calculator", label: "Upwork Fees" },
   { href: "/fiverr-fee-calculator", label: "Fiverr Fees" },
   { href: "/usd-to-pkr-calculator", label: "Currency Converter" },

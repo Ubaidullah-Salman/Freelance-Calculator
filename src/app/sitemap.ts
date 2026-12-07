@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${SITE_URL}/payout-planner`,
+      lastModified: updatedPages,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${SITE_URL}/time-card-calculator`,
       lastModified: updatedPages,
       changeFrequency: "weekly",

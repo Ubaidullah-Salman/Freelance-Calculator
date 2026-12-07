@@ -6,6 +6,16 @@ import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
   {
+    href: "/payout-planner",
+    label: "Payout Planner",
+    tag: "New",
+    icon: (
+      <svg className="h-4 w-4 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 7h18M5 3v4m14-4v4M5 11h4m-4 4h4m-4 4h4m5-8h5m-5 4h5m-5 4h5" />
+      </svg>
+    ),
+  },
+  {
     href: "/time-card-calculator",
     label: "Time Card",
     tag: "Track",
