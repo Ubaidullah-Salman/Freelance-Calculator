@@ -103,7 +103,7 @@ export default function TimeCardCalculatorPage() {
     },
     {
       q: "Can I turn my timesheet into a client invoice?",
-      a: "Yes, after calculating your timesheet, you can generate an invoice by clicking the 'Create Client Invoice' button (if available). This will transfer relevant details to our Invoice Generator tool, where you can finalize and download your invoice.",
+      a: "You can use the Invoice Generator to prepare a separate client invoice, but this time card currently does not transfer session data automatically. Review your approved hours, then add the billable time and agreed rate as invoice line items.",
     },
   ];
 

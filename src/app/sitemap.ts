@@ -4,6 +4,7 @@ const SITE_URL = "https://www.freelancecalc.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const contentUpdated = new Date("2026-11-26T00:00:00Z");
+  const updatedPages = new Date("2026-12-07T00:00:00Z");
   const legalUpdated = new Date("2026-11-26T00:00:00Z");
 
   return [
@@ -21,13 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/time-card-calculator`,
-      lastModified: contentUpdated,
+      lastModified: updatedPages,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${SITE_URL}/upwork-fee-calculator`,
-      lastModified: contentUpdated,
+      lastModified: updatedPages,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -51,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/guides`,
-      lastModified: contentUpdated,
+      lastModified: updatedPages,
       changeFrequency: "weekly",
       priority: 0.85,
     },

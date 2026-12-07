@@ -129,9 +129,80 @@ export default function GuidesIndex() {
           Freelancer Guides
         </h1>
         <p className="mt-3 text-base text-stone-600 leading-relaxed">
-          Plain-language guides covering everything freelancers need to know about platform fees, currency conversion, and local tax — with real-world examples and exact calculations.
+          Practical, plain-language guides to common freelance money and admin tasks, with worked examples and links to tools you can use alongside each topic.
         </p>
       </header>
+
+      <section
+        className="mb-10 space-y-4 rounded-xl border border-stone-200 bg-white p-5 text-sm leading-relaxed text-stone-600"
+        aria-labelledby="choose-guide-heading"
+      >
+        <h2 id="choose-guide-heading" className="text-lg font-bold text-stone-900">
+          Choose a guide for the task you are working on
+        </h2>
+        <div>
+          <h3 className="font-semibold text-stone-900">Set a price and estimate platform deductions</h3>
+          <p className="mt-1">
+            Before accepting a project, check how the fee attached to that specific contract changes your expected payout. The{" "}
+            <Link href="/guides/upwork-fees-explained" className="font-medium text-emerald-700 underline underline-offset-2">
+              Upwork fee guide
+            </Link>{" "}
+            explains contract fees and worked examples; the{" "}
+            <Link href="/upwork-fee-calculator" className="font-medium text-emerald-700 underline underline-offset-2">
+              Upwork calculator
+            </Link>{" "}
+            lets you compare rates. Fiverr sellers can use the{" "}
+            <Link href="/guides/fiverr-fees-explained" className="font-medium text-emerald-700 underline underline-offset-2">
+              Fiverr fee guide
+            </Link>{" "}
+            and{" "}
+            <Link href="/fiverr-fee-calculator" className="font-medium text-emerald-700 underline underline-offset-2">
+              Fiverr calculator
+            </Link>{" "}
+            to estimate the standard seller commission on an order.
+          </p>
+        </div>
+        <div>
+          <h3 className="font-semibold text-stone-900">Track work and prepare client paperwork</h3>
+          <p className="mt-1">
+            Keep dates, sessions, breaks, and billable hours consistent with your agreement so you can explain what an invoice covers. Read{" "}
+            <Link href="/guides/how-to-track-freelance-hours" className="font-medium text-emerald-700 underline underline-offset-2">
+              how to track freelance hours
+            </Link>{" "}
+            and use the{" "}
+            <Link href="/time-card-calculator" className="font-medium text-emerald-700 underline underline-offset-2">
+              time card calculator
+            </Link>{" "}
+            to prepare a timesheet. For project milestones or hourly line items, see the{" "}
+            <Link href="/guides/freelance-invoice-template" className="font-medium text-emerald-700 underline underline-offset-2">
+              invoice template guide
+            </Link>{" "}
+            and create a document with the{" "}
+            <Link href="/invoice-generator" className="font-medium text-emerald-700 underline underline-offset-2">
+              invoice generator
+            </Link>
+            .
+          </p>
+        </div>
+        <div>
+          <h3 className="font-semibold text-stone-900">Estimate what reaches your account</h3>
+          <p className="mt-1">
+            A platform balance, a payment provider conversion, and a bank deposit can be different amounts. Our{" "}
+            <Link href="/guides/freelancer-currency-conversion" className="font-medium text-emerald-700 underline underline-offset-2">
+              currency conversion guide
+            </Link>{" "}
+            explains rate spreads and settlement rates; the{" "}
+            <Link href="/usd-to-pkr-calculator" className="font-medium text-emerald-700 underline underline-offset-2">
+              currency calculator
+            </Link>{" "}
+            uses a rate you enter to estimate a local-currency equivalent. Freelancers receiving eligible export income in Pakistan can review the{" "}
+            <Link href="/pakistan-freelancer-tax" className="font-medium text-emerald-700 underline underline-offset-2">
+              Pakistan tax calculator
+            </Link>{" "}
+            separately. These tools provide estimates, not a live quote, tax filing, or professional advice.
+          </p>
+        </div>
+      </section>
 
       <div className="space-y-4">
         {GUIDES.map((g) => (
@@ -161,6 +232,8 @@ export default function GuidesIndex() {
             { href: "/fiverr-fee-calculator", title: "Fiverr Fee Calculator", desc: "Calculate net earnings after Fiverr's 20% cut." },
             { href: "/usd-to-pkr-calculator", title: "Currency Converter", desc: "USD to PKR, INR, PHP and more at your bank rate." },
             { href: "/pakistan-freelancer-tax", title: "Pakistan Tax Calculator", desc: "FBR Section 154A withholding on remittances." },
+            { href: "/time-card-calculator", title: "Time Card Calculator", desc: "Record sessions, unpaid breaks, and estimated gross pay." },
+            { href: "/invoice-generator", title: "Invoice Generator", desc: "Prepare a client invoice with line items and totals." },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="rounded-lg border border-stone-200 bg-stone-50/70 p-3 hover:bg-white hover:border-stone-400 hover:shadow-sm transition-all group">
               <p className="text-xs font-semibold text-stone-900 group-hover:text-emerald-800">{c.title} →</p>

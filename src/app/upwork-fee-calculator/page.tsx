@@ -198,6 +198,44 @@ export default function UpworkPage() {
         </div>
       </section>
 
+      <section
+        className="mt-10 border-t border-stone-200 pt-8"
+        aria-labelledby="estimate-payout-heading"
+      >
+        <h2
+          id="estimate-payout-heading"
+          className="text-xl font-bold text-stone-900"
+        >
+          How to estimate an Upwork contract payout
+        </h2>
+        <div className="mt-3 space-y-4 text-sm leading-relaxed text-stone-600">
+          <p>
+            Use the service-fee percentage shown for your own contract rather than assuming every project has the same rate. Choose a preset for a quick comparison or enter the contract rate as a custom value. Enter the contract or milestone amount in USD; turn on the optional bonus field only when you want to include additional pay in the estimate.
+          </p>
+          <div className="rounded-lg border border-stone-200 bg-white p-4">
+            <h3 className="font-semibold text-stone-900">Worked example: contract amount plus bonus</h3>
+            <p className="mt-1">
+              Suppose a contract pays <strong>$1,200</strong> and includes a <strong>$75</strong> bonus, and the fee displayed for that contract is <strong>10%</strong>. The calculator adds the amounts, calculates the fee, and subtracts it from gross:
+            </p>
+            <ul className="mt-2 list-inside list-disc space-y-1">
+              <li>Gross for this estimate: $1,200 + $75 = <strong>$1,275</strong></li>
+              <li>Estimated service fee: $1,275 × 10% = <strong>$127.50</strong></li>
+              <li>Estimated net before other deductions: $1,275 − $127.50 = <strong>$1,147.50</strong></li>
+            </ul>
+          </div>
+          <p>
+            This is a planning estimate, not a statement of your Upwork account balance. It does not include taxes, withdrawal charges, refunds, or any separate client-side fees. If you enable local-currency conversion, enter the rate offered by your receiving bank or payment provider; the result multiplies the estimated net USD amount by that rate and does not fetch a live quote. Always verify the fee and payout details displayed in your account before pricing a project. For a fuller explanation of contract types and fee examples, read the{" "}
+            <Link
+              href="/guides/upwork-fees-explained"
+              className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
+            >
+              Upwork fees guide
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* FAQs Section with FAQPage Schema */}
       <FaqSection items={UPWORK_FAQS} />
 
