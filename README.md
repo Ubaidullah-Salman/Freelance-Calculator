@@ -91,7 +91,7 @@ npm test
 ```
 
 
-### 4. Build for Production
+### 4. Build for Production environment
 
 ```bash
 npm run build
