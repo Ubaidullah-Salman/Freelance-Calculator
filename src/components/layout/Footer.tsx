@@ -1,31 +1,9 @@
 import Link from "next/link";
+import { PAGES } from "@/lib/site";
 
-const TOOL_LINKS = [
-  { href: "/payout-planner", label: "Freelance Payout Planner" },
-  { href: "/upwork-fee-calculator", label: "Upwork Fees" },
-  { href: "/fiverr-fee-calculator", label: "Fiverr Fees" },
-  { href: "/usd-to-pkr-calculator", label: "Currency Converter" },
-  { href: "/pakistan-freelancer-tax", label: "Pakistan Tax" },
-  { href: "/time-card-calculator", label: "Time Card Calculator" },
-  { href: "/invoice-generator", label: "Invoice Generator" },
-];
-
-const GUIDE_LINKS = [
-  { href: "/guides", label: "All Guides" },
-  { href: "/guides/freelance-invoice-template", label: "Invoice Template Guide" },
-  { href: "/guides/how-to-track-freelance-hours", label: "Track Freelance Hours" },
-  { href: "/guides/upwork-fees-explained", label: "Upwork Fee Guide" },
-  { href: "/guides/fiverr-fees-explained", label: "Fiverr Fees Explained" },
-  { href: "/guides/freelancer-currency-conversion", label: "Currency Conversion" },
-];
-
-const LEGAL_LINKS = [
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact Us" },
-  { href: "/disclaimer", label: "Disclaimer" },
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms & Conditions" },
-];
+const TOOL_PAGES = PAGES.filter((p) => p.type === "tool");
+const GUIDE_PAGES = PAGES.filter((p) => p.type === "guide" || p.type === "hub");
+const LEGAL_PAGES = PAGES.filter((p) => p.type === "company" || p.type === "legal");
 
 export default function Footer() {
   return (
@@ -86,13 +64,13 @@ export default function Footer() {
                 Calculators
               </p>
               <ul className="space-y-1.5">
-                {TOOL_LINKS.map(({ href, label }) => (
-                  <li key={href}>
+                {TOOL_PAGES.map(({ path, navLabel, title }) => (
+                  <li key={path}>
                     <Link
-                      href={href}
+                      href={path}
                       className="inline-block py-1.5 sm:py-0 text-stone-600 transition-colors hover:text-stone-950"
                     >
-                      {label}
+                      {navLabel ?? title}
                     </Link>
                   </li>
                 ))}
@@ -104,13 +82,13 @@ export default function Footer() {
                 Guides
               </p>
               <ul className="space-y-1.5">
-                {GUIDE_LINKS.map(({ href, label }) => (
-                  <li key={href}>
+                {GUIDE_PAGES.map(({ path, navLabel, title }) => (
+                  <li key={path}>
                     <Link
-                      href={href}
+                      href={path}
                       className="inline-block py-1.5 sm:py-0 text-stone-600 transition-colors hover:text-stone-950"
                     >
-                      {label}
+                      {navLabel ?? title}
                     </Link>
                   </li>
                 ))}
@@ -122,13 +100,13 @@ export default function Footer() {
                 Company & Legal
               </p>
               <ul className="space-y-1.5">
-                {LEGAL_LINKS.map(({ href, label }) => (
-                  <li key={href}>
+                {LEGAL_PAGES.map(({ path, navLabel, title }) => (
+                  <li key={path}>
                     <Link
-                      href={href}
+                      href={path}
                       className="inline-block py-1.5 sm:py-0 text-stone-600 transition-colors hover:text-stone-950"
                     >
-                      {label}
+                      {navLabel ?? title}
                     </Link>
                   </li>
                 ))}
