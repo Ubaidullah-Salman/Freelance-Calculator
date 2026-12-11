@@ -1,44 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Disclaimer — Financial, Tax & Platform Estimates",
-  description:
-    "Official disclaimer for FreelanceCalc. Learn about informational calculator limits, external links, affiliate disclosures, and platform independence.",
-  alternates: {
-    canonical: `${SITE_URL}/disclaimer`,
-    languages: {
-      en: `${SITE_URL}/disclaimer`,
-      "x-default": `${SITE_URL}/disclaimer`,
-    },
-  },
-  openGraph: {
-    title: "Disclaimer — Financial, Tax & Platform Estimates",
-    description:
-      "Official disclaimer for FreelanceCalc. Learn about informational calculator limits, external links, affiliate disclosures, and platform independence.",
-    url: `${SITE_URL}/disclaimer`,
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata("/disclaimer");
 
 export default function DisclaimerPage() {
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Disclaimer", item: `${SITE_URL}/disclaimer` },
-    ],
-  };
-
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <BreadcrumbSchema path="/disclaimer" />
 
       <header className="mb-8 border-b border-stone-200/80 pb-6">
         <p className="text-xs font-medium uppercase tracking-wider text-stone-500 mb-2">

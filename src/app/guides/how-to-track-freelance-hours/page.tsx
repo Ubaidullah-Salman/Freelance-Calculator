@@ -1,131 +1,47 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, SITE_URL, getCanonicalUrl, getPageByPath } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "How to Track Freelance Hours — Free Time Card Guide (2026)",
-  description:
-    "Best methods for tracking freelance work hours accurately. Free browser-based time card, billable vs non-billable hours, overtime, and PDF timesheet export.",
-  keywords: [
-    "how to track freelance hours",
-    "freelance time tracking",
-    "time card calculator",
-    "billable hours tracker",
-    "freelancer timesheet",
-    "track work hours free",
-    "time tracking for freelancers",
-    "how to bill hours as a freelancer",
-  ].join(", "),
-  alternates: {
-    canonical: `${SITE_URL}/guides/how-to-track-freelance-hours`,
-    languages: {
-      en: `${SITE_URL}/guides/how-to-track-freelance-hours`,
-      "x-default": `${SITE_URL}/guides/how-to-track-freelance-hours`,
-    },
-  },
-  openGraph: {
-    title: "How to Track Freelance Hours — Free Time Card Guide (2026)",
-    description:
-      "Best methods for tracking freelance work hours accurately. Free browser-based time card with PDF and CSV export — no sign-up required.",
-    url: `${SITE_URL}/guides/how-to-track-freelance-hours`,
-    type: "article",
-  },
-};
+export const metadata = buildPageMetadata("/guides/how-to-track-freelance-hours");
 
 export default function HowToTrackFreelanceHoursGuide() {
+  const page = getPageByPath("/guides/how-to-track-freelance-hours")!;
+  const canonicalUrl = getCanonicalUrl("/guides/how-to-track-freelance-hours");
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How to Track Freelance Hours — Free Time Card Guide (2026)",
-    description:
-      "Complete guide to tracking freelance work hours: choosing a method, handling breaks and overtime, billing clients accurately, and exporting professional timesheets.",
-    url: `${SITE_URL}/guides/how-to-track-freelance-hours`,
+    headline: page.title,
+    description: page.description,
+    url: canonicalUrl,
     datePublished: "2026-11-26T00:00:00Z",
-    dateModified: "2026-11-26T00:00:00Z",
-    author: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
+    dateModified: page.lastUpdated,
+    author: {
+      "@type": "Person",
+      name: "Ubaidullah Salman",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "FreelanceCalc",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-512.png`,
+      },
+    },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/how-to-track-freelance-hours`,
+      "@id": canonicalUrl,
     },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "How to Track Freelance Hours",
-        item: `${SITE_URL}/guides/how-to-track-freelance-hours`,
-      },
-    ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is the best way to track freelance hours?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The best method depends on your workflow. For simple hourly billing, a time card or spreadsheet works well. For client-reporting accuracy, use a dedicated time tracker like a browser-based time card calculator that lets you log start/end times, break minutes, and project descriptions — then export a PDF timesheet to attach to your invoice.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the difference between billable and non-billable hours?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Billable hours are time spent directly working on a client's deliverables — writing code, designing, writing, researching for the project. Non-billable hours include administrative tasks like invoicing, marketing, learning new tools, or client calls that you agreed not to charge for. Many freelancers track both but only invoice billable hours.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Should I track time in decimal hours or hours and minutes?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Track in hours and minutes for readability, but convert to decimal hours for invoicing. For example, 1 hour 30 minutes = 1.5 decimal hours. Multiply by your hourly rate: 1.5 × $50 = $75. Our time card calculator shows both formats so you can use whichever your client prefers.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do I handle unpaid lunch breaks when tracking hours?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Log your start time, end time, and the minutes of unpaid break separately. The worked hours should be: (end time − start time) − break minutes. Never include unpaid breaks in your billed total. Our time card calculator has a dedicated break field for each session that handles this automatically.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do I need to send a timesheet with my invoice?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It is not legally required, but sending a timesheet significantly reduces payment disputes with hourly clients. It shows the exact sessions, start/end times, and task descriptions that justify your hours. Many clients — especially agencies and enterprises — require a timesheet as part of their accounts payable process.",
-        },
-      },
-    ],
   };
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/guides/how-to-track-freelance-hours" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Breadcrumb */}

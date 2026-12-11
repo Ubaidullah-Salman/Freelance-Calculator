@@ -5,29 +5,11 @@ import RelatedLinks from "@/components/ui/RelatedLinks";
 import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Pakistan Freelancer Tax Calculator (2026) — FBR 154A",
-  description:
-    "Calculate FBR Section 154A withholding tax on IT freelance export income: 0.25% PSEB rate vs 1% non-registered for FY 2026.",
-  alternates: {
-    canonical: `${SITE_URL}/pakistan-freelancer-tax`,
-    languages: {
-      en: `${SITE_URL}/pakistan-freelancer-tax`,
-      "x-default": `${SITE_URL}/pakistan-freelancer-tax`,
-    },
-  },
-  openGraph: {
-    title: "Pakistan Freelancer Tax Calculator (2026) — FBR 154A",
-    description:
-      "Calculate FBR Section 154A withholding tax on IT freelance export income: 0.25% PSEB rate vs 1% non-registered for FY 2026.",
-    url: `${SITE_URL}/pakistan-freelancer-tax`,
-    type: "website",
-  },
-};
+export const metadata: Metadata = buildPageMetadata("/pakistan-freelancer-tax");
 
 const RATE_CARD = [
   {
@@ -88,6 +70,7 @@ const TAX_FAQS = [
 export default function PakistanTaxPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Pakistan Freelancer Tax", path: "/pakistan-freelancer-tax" }]} />
       <WebApplicationSchema
         name="Pakistan Freelancer Tax Calculator"
         description="Calculate official FBR Section 154A withholding tax on IT and service export remittances for Tax Year 2027 / Finance Act 2026."

@@ -1,30 +1,38 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "About Us — Free Financial Tools for Freelancers",
-  description:
-    "Learn about FreelanceCalc and our mission to provide private, accurate financial fee calculators for freelancers worldwide.",
-  alternates: {
-    canonical: `${SITE_URL}/about`,
-    languages: {
-      en: `${SITE_URL}/about`,
-      "x-default": `${SITE_URL}/about`,
-    },
-  },
-  openGraph: {
-    title: "About Us — Free Financial Tools for Freelancers",
-    description: "Learn about FreelanceCalc and our mission to provide private, accurate financial fee calculators for freelancers worldwide.",
-    url: `${SITE_URL}/about`,
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata("/about");
 
 export default function AboutPage() {
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About FreelanceCalc",
+    description: "Private, accurate financial fee calculators for freelancers worldwide.",
+    url: `${SITE_URL}/about`,
+    mainEntity: {
+      "@type": "Person",
+      name: "Ubaidullah Salman",
+      jobTitle: "Founder & Lead Developer",
+      url: `${SITE_URL}/about`,
+      knowsAbout: [
+        "Freelance Pricing",
+        "Upwork Fees",
+        "Fiverr Fees",
+        "Tax Withholding",
+        "Foreign Exchange Rates",
+      ],
+    },
+  };
+
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/about" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
       {/* Header */}
       <header className="mb-8 border-b border-stone-200/80 pb-6">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-semibold text-stone-700 shadow-xs mb-3">
@@ -79,6 +87,21 @@ export default function AboutPage() {
             <p className="mt-1 text-xs text-stone-600">
               Built for international creators and remote contractors across 9 major currencies and regional tax hubs.
             </p>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-stone-200 bg-white p-5">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-800 font-bold text-lg shrink-0">
+              US
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-stone-900">Author &amp; Maintainer</h2>
+              <p className="text-xs font-semibold text-emerald-800 mt-0.5">Ubaidullah Salman</p>
+              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                FreelanceCalc is created and maintained by Ubaidullah Salman, a full-stack engineer and independent contractor who built these tools to solve real-world billing and payout math for global remote workers. All calculation logic is audited monthly against official platform documentation and tax authority schedules.
+              </p>
+            </div>
           </div>
         </section>
 

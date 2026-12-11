@@ -1,129 +1,47 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, SITE_URL, getCanonicalUrl, getPageByPath } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "How Much Does Upwork Take? Complete Fee Guide 2026",
-  description: "Complete breakdown of Upwork's 0%–15% service fees. Learn how fees are calculated, 0% contract rules, and take-home pay tips.",
-  alternates: {
-    canonical: `${SITE_URL}/guides/upwork-fees-explained`,
-    languages: {
-      en: `${SITE_URL}/guides/upwork-fees-explained`,
-      "x-default": `${SITE_URL}/guides/upwork-fees-explained`,
-    },
-  },
-  openGraph: {
-    title: "How Much Does Upwork Take? Complete Fee Guide 2026",
-    description: "Complete breakdown of Upwork's 0%–15% service fees. Learn how fees are calculated, 0% contract rules, and take-home pay tips.",
-    url: `${SITE_URL}/guides/upwork-fees-explained`,
-    type: "article",
-  },
-};
+export const metadata = buildPageMetadata("/guides/upwork-fees-explained");
 
 export default function UpworkFeesGuide() {
+  const page = getPageByPath("/guides/upwork-fees-explained")!;
+  const canonicalUrl = getCanonicalUrl("/guides/upwork-fees-explained");
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does Upwork Take? Complete Fee Guide 2026",
-    description:
-      "Detailed breakdown of Upwork's current 0%–15% service fee structure. Learn exactly how Upwork fees are calculated, which contract types pay 0%, and how to maximize your take-home pay.",
-    url: `${SITE_URL}/guides/upwork-fees-explained`,
+    headline: page.title,
+    description: page.description,
+    url: canonicalUrl,
     datePublished: "2026-10-31T00:00:00Z",
-    dateModified: "2026-11-08T00:00:00Z",
+    dateModified: page.lastUpdated,
     author: {
-      "@type": "Organization",
-      name: "FreelanceCalc",
-      url: SITE_URL,
+      "@type": "Person",
+      name: "Ubaidullah Salman",
+      url: `${SITE_URL}/about`,
     },
     publisher: {
       "@type": "Organization",
       name: "FreelanceCalc",
       url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-512.png`,
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/upwork-fees-explained`,
+      "@id": canonicalUrl,
     },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Guides",
-        item: `${SITE_URL}/guides`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Upwork Fees Explained",
-        item: `${SITE_URL}/guides/upwork-fees-explained`,
-      },
-    ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Can my Upwork fee change after a contract starts?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. Once a contract is active, the service fee rate is locked for that specific contract. It cannot be changed by either you or the client after the contract has started.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is the Upwork service fee charged to me or to the client?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The service fee is charged to the freelancer and is deducted from your earnings. The client pays a separate Upwork service fee on their side, which does not affect your payout.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What happens to the fee rate if I earn more on a contract?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Under the current model, earning more on a contract does not change your fee rate. The rate set at the start applies to all earnings on that contract regardless of the total billed amount.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does Upwork charge fees on hourly contracts differently?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. The same service fee percentage applies to both hourly and fixed-price contract types. The only difference is that hourly billing is based on tracked hours approved through Upwork's weekly billing cycle.",
-        },
-      },
-    ],
   };
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/guides/upwork-fees-explained" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Breadcrumb */}

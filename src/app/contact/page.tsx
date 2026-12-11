@@ -1,52 +1,29 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, SITE_URL } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Contact FreelanceCalc — Support, Feedback & Inquiries",
-  description:
-    "Get in touch with the FreelanceCalc team for support, fee update suggestions, bug reports, or general freelance tool inquiries.",
-  alternates: {
-    canonical: `${SITE_URL}/contact`,
-    languages: {
-      en: `${SITE_URL}/contact`,
-      "x-default": `${SITE_URL}/contact`,
-    },
-  },
-  openGraph: {
-    title: "Contact FreelanceCalc — Support, Feedback & Inquiries",
-    description: "Get in touch with the FreelanceCalc team for support, fee update suggestions, bug reports, or general freelance tool inquiries.",
-    url: `${SITE_URL}/contact`,
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata("/contact");
 
 export default function ContactPage() {
-  const breadcrumbSchema = {
+  const contactSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Contact",
-        item: `${SITE_URL}/contact`,
-      },
-    ],
+    "@type": "ContactPage",
+    name: "Contact FreelanceCalc",
+    url: `${SITE_URL}/contact`,
+    mainEntity: {
+      "@type": "Organization",
+      name: "FreelanceCalc",
+      url: SITE_URL,
+      email: "support@freelancecalc.app",
+    },
   };
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/contact" />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
 
       {/* Header */}

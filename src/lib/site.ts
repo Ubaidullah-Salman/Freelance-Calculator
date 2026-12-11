@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export const SITE_URL = "https://www.freelancecalc.app";
 
 export type PageType = "home" | "tool" | "hub" | "guide" | "company" | "legal";
@@ -226,7 +228,51 @@ export function getPageByPath(path: string): SitePage | undefined {
 }
 
 export function getCanonicalUrl(path: string): string {
-  const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  if (path === "/" || path === "") return SITE_URL;
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
   const trimmed = cleanPath.length > 1 && cleanPath.endsWith("/") ? cleanPath.slice(0, -1) : cleanPath;
   return `${SITE_URL}${trimmed}`;
+}
+
+export function buildPageMetadata(
+  path: string,
+  overrides?: Partial<Metadata>
+): Metadata {
+  const page = getPageByPath(path);
+  if (!page) {
+    throw new Error(`Unknown page path in buildPageMetadata: ${path}`);
+  }
+  const canonicalUrl = getCanonicalUrl(page.path);
+  const ogType = page.type === "guide" ? "article" : "website";
+
+  return {
+    title: { absolute: page.title },
+    description: page.description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      siteName: "FreelanceCalc",
+      title: page.title,
+      description: page.description,
+      url: canonicalUrl,
+      type: ogType,
+      locale: "en_US",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: page.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.description,
+      images: ["/og-image.png"],
+    },
+    ...overrides,
+  };
 }

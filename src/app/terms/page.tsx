@@ -1,30 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Terms of Service & Usage Disclaimer",
-  description:
-    "Terms of service, educational disclaimers, and platform intellectual property notices for FreelanceCalc fee tools.",
-  alternates: {
-    canonical: `${SITE_URL}/terms`,
-    languages: {
-      en: `${SITE_URL}/terms`,
-      "x-default": `${SITE_URL}/terms`,
-    },
-  },
-  openGraph: {
-    title: "Terms of Service & Usage Disclaimer",
-    description: "Terms of service, educational disclaimers, and platform intellectual property notices for FreelanceCalc fee tools.",
-    url: `${SITE_URL}/terms`,
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata("/terms");
 
 export default function TermsPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/terms" />
       {/* Header */}
       <header className="mb-8 border-b border-stone-200/80 pb-6">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-semibold text-stone-700 shadow-xs mb-3">
@@ -42,7 +25,7 @@ export default function TermsPage() {
       <div className="space-y-6 text-sm leading-relaxed text-stone-700">
         <section>
           <p>
-            By accessing or using <strong>FreelanceCalc</strong> (<a href="https://www.freelancecalc.app/" className="text-emerald-700 underline">freelancecalc.app</a>), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, please do not use our website or calculators.
+            By accessing or using <strong>FreelanceCalc</strong> (<a href="https://www.freelancecalc.app" className="text-emerald-700 underline">freelancecalc.app</a>), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, please do not use our website or calculators.
           </p>
         </section>
 

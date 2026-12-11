@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import { FeatureCard } from "@/components/time-card/FeatureCard";
 import RelatedLinks from "@/components/ui/RelatedLinks";
-
-const SITE_URL = "https://www.freelancecalc.app";
+import { SITE_URL } from "@/lib/site";
 
 
 const TimeCardProvider = dynamic(
@@ -107,47 +107,13 @@ export default function TimeCardCalculatorPage() {
     },
   ];
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Time Card Calculator",
-        item: `${SITE_URL}/time-card-calculator`,
-      },
-    ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Time Card Calculator", path: "/time-card-calculator" }]} />
       <WebApplicationSchema
         name="FreelanceCalc Time Card Calculator"
         description="Free time card calculator for freelancers and hourly workers. Calculate work hours, breaks, overtime, and estimated pay. Download timesheet as PDF or CSV."
         url={`${SITE_URL}/time-card-calculator`}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Breadcrumb */}

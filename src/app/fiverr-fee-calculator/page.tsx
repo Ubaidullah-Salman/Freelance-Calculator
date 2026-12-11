@@ -5,29 +5,11 @@ import RelatedLinks from "@/components/ui/RelatedLinks";
 import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Fiverr Fee Calculator (2026) — 20% Fee & Take-Home Pay",
-  description:
-    "Calculate net earnings after Fiverr's 20% cut on orders, extras, and tips. Includes reverse pricing formulas and payout fees.",
-  alternates: {
-    canonical: `${SITE_URL}/fiverr-fee-calculator`,
-    languages: {
-      en: `${SITE_URL}/fiverr-fee-calculator`,
-      "x-default": `${SITE_URL}/fiverr-fee-calculator`,
-    },
-  },
-  openGraph: {
-    title: "Fiverr Fee Calculator (2026) — 20% Fee & Take-Home Pay",
-    description:
-      "Calculate net earnings after Fiverr's 20% cut on orders, extras, and tips. Includes reverse pricing formulas and payout fees.",
-    url: `${SITE_URL}/fiverr-fee-calculator`,
-    type: "website",
-  },
-};
+export const metadata: Metadata = buildPageMetadata("/fiverr-fee-calculator");
 
 const FIVERR_FAQS = [
   {
@@ -55,6 +37,7 @@ const FIVERR_FAQS = [
 export default function FiverrPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Fiverr Fee Calculator", path: "/fiverr-fee-calculator" }]} />
       <WebApplicationSchema
         name="Fiverr Fee Calculator"
         description="Calculate exact seller take-home pay after Fiverr's 20% commission across orders, extras, tips, and withdrawal methods."

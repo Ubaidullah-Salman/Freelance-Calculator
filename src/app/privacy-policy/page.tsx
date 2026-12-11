@@ -1,30 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Privacy Policy & Data Protection",
-  description:
-    "Privacy policy for FreelanceCalc. Learn about our client-side privacy guarantee, data protection, and cookie disclosures.",
-  alternates: {
-    canonical: `${SITE_URL}/privacy-policy`,
-    languages: {
-      en: `${SITE_URL}/privacy-policy`,
-      "x-default": `${SITE_URL}/privacy-policy`,
-    },
-  },
-  openGraph: {
-    title: "Privacy Policy & Data Protection",
-    description: "Privacy policy for FreelanceCalc. Learn about our client-side privacy guarantee, data protection, and cookie disclosures.",
-    url: `${SITE_URL}/privacy-policy`,
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata("/privacy-policy");
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/privacy-policy" />
       {/* Header */}
       <header className="mb-8 border-b border-stone-200/80 pb-6">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-semibold text-stone-700 shadow-xs mb-3">
@@ -42,7 +25,7 @@ export default function PrivacyPolicyPage() {
       <div className="space-y-6 text-sm leading-relaxed text-stone-700">
         <section>
           <p>
-            At <strong>FreelanceCalc</strong> (accessible from <a href="https://www.freelancecalc.app/" className="text-emerald-700 underline">https://www.freelancecalc.app/</a>), the privacy of our visitors is of paramount importance to us. This Privacy Policy document outlines the types of information that is collected and recorded by FreelanceCalc and how we use it.
+            At <strong>FreelanceCalc</strong> (accessible from <a href="https://www.freelancecalc.app" className="text-emerald-700 underline">https://www.freelancecalc.app</a>), the privacy of our visitors is of paramount importance to us. This Privacy Policy document outlines the types of information that is collected and recorded by FreelanceCalc and how we use it.
           </p>
         </section>
 

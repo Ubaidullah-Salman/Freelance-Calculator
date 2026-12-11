@@ -2,48 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PayoutPlanner from "@/components/calculators/PayoutPlanner";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import FaqSection from "@/components/ui/FaqSection";
 import RelatedLinks from "@/components/ui/RelatedLinks";
+import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Freelance Payout Planner — Estimate Net Income After Fees",
-  description:
-    "Estimate Upwork or Fiverr take-home pay after platform fees, withdrawal costs, exchange rates, and optional Pakistan export withholding.",
-  keywords: [
-    "freelance payout planner",
-    "freelance take home pay calculator",
-    "upwork payout calculator",
-    "fiverr payout calculator",
-    "freelance net income after fees",
-    "usd to pkr freelance payout",
-  ],
-  alternates: {
-    canonical: `${SITE_URL}/payout-planner`,
-  },
-  openGraph: {
-    title: "Freelance Payout Planner — Estimate Net Income After Fees",
-    description:
-      "Combine platform fees, payment costs, your exchange rate, and optional Pakistan export withholding in one private estimate.",
-    url: `${SITE_URL}/payout-planner`,
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "FreelanceCalc Freelance Payout Planner",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Freelance Payout Planner — Estimate Net Income After Fees",
-    description:
-      "Calculate your net freelance payout from gross contract value through platform fees, withdrawal costs, FX conversion, and tax.",
-    images: [`${SITE_URL}/og-image.png`],
-  },
-};
+export const metadata: Metadata = buildPageMetadata("/payout-planner");
 
 const FAQS = [
   {
@@ -69,52 +33,13 @@ const FAQS = [
 ];
 
 export default function PayoutPlannerPage() {
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Payout Planner",
-        item: `${SITE_URL}/payout-planner`,
-      },
-    ],
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Payout Planner", path: "/payout-planner" }]} />
       <WebApplicationSchema
         name="Freelance Payout Planner"
         description="Estimate Upwork or Fiverr take-home pay after platform fees, withdrawal costs, exchange rates, and optional Pakistan export withholding."
         url={`${SITE_URL}/payout-planner`}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <nav aria-label="Breadcrumb" className="mb-5 text-xs text-stone-600">
@@ -177,22 +102,7 @@ export default function PayoutPlannerPage() {
           </ul>
         </div>
 
-        <div>
-          <h2 className="text-xl font-bold text-stone-900 mb-4">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-3">
-            {FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-lg border border-stone-200 bg-white p-4"
-              >
-                <h3 className="text-sm font-semibold text-stone-900">{faq.question}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <FaqSection items={FAQS} />
       </section>
 
       <RelatedLinks

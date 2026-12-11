@@ -1,139 +1,47 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, SITE_URL, getCanonicalUrl, getPageByPath } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Freelance Invoice Template — Free PDF Generator (2026)",
-  description:
-    "Create a professional freelance invoice in minutes. Free PDF template with auto-calculated totals, partial payments, and client branding. No sign-up needed.",
-  keywords: [
-    "freelance invoice template",
-    "free invoice template",
-    "freelancer invoice PDF",
-    "invoice generator free",
-    "invoice maker online",
-    "professional invoice template",
-    "small business invoice",
-    "consultant invoice template",
-  ].join(", "),
-  alternates: {
-    canonical: `${SITE_URL}/guides/freelance-invoice-template`,
-    languages: {
-      en: `${SITE_URL}/guides/freelance-invoice-template`,
-      "x-default": `${SITE_URL}/guides/freelance-invoice-template`,
-    },
-  },
-  openGraph: {
-    title: "Freelance Invoice Template — Free PDF Generator (2026)",
-    description:
-      "Create a professional freelance invoice in minutes. Free, browser-only PDF generator with auto-calculated totals, partial payments, and client branding.",
-    url: `${SITE_URL}/guides/freelance-invoice-template`,
-    type: "article",
-  },
-};
+export const metadata = buildPageMetadata("/guides/freelance-invoice-template");
 
 export default function FreelanceInvoiceTemplateGuide() {
+  const page = getPageByPath("/guides/freelance-invoice-template")!;
+  const canonicalUrl = getCanonicalUrl("/guides/freelance-invoice-template");
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Freelance Invoice Template — Free PDF Generator (2026)",
-    description:
-      "Complete guide to creating professional freelance invoices: what to include, how to number them, handling partial payments, and exporting to PDF — all free and browser-only.",
-    url: `${SITE_URL}/guides/freelance-invoice-template`,
+    headline: page.title,
+    description: page.description,
+    url: canonicalUrl,
     datePublished: "2026-11-26T00:00:00Z",
-    dateModified: "2026-11-26T00:00:00Z",
-    author: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "FreelanceCalc", url: SITE_URL },
+    dateModified: page.lastUpdated,
+    author: {
+      "@type": "Person",
+      name: "Ubaidullah Salman",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "FreelanceCalc",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-512.png`,
+      },
+    },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/guides/freelance-invoice-template`,
+      "@id": canonicalUrl,
     },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Freelance Invoice Template",
-        item: `${SITE_URL}/guides/freelance-invoice-template`,
-      },
-    ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What should I include on a freelance invoice?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A professional freelance invoice must include: your business name and contact details, the client's name and address, a unique invoice number, the issue date and payment due date, an itemised list of services with quantities, rates and amounts, the currency and total amount due, payment instructions (bank account, PayPal, Wise), and your payment terms (e.g. Net 15, Net 30).",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do I number freelance invoices?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Use a sequential numbering system such as INV-001, INV-002 or include the year (INV-2026-001). Consistent numbering helps you and your client track payments and is required for tax record-keeping in most countries. Never reuse invoice numbers, even after cancellations.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is a Net 30 payment term?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Net 30 means payment is due within 30 calendar days of the invoice date. Other common terms are Net 15 (15 days), Net 60 (60 days), or Due on Receipt. Many freelancers use Net 15 or Net 7 for smaller projects to maintain healthy cash flow.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Should I charge tax on freelance invoices?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It depends on your country and business structure. In the UK, once you're VAT-registered you must charge 20% VAT. In the US, service providers generally don't charge sales tax on services but should consult a CPA. In Pakistan, registered IT exporters may apply 0% withholding on foreign-currency invoices under PSEB exemption rules.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I invoice in a foreign currency (USD, EUR, GBP)?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Freelancers commonly invoice international clients in USD, EUR, or GBP regardless of their home currency. Clearly state the billing currency on the invoice. Your client pays in that currency, and your bank or payment provider (Wise, Payoneer) converts it to your local currency when you receive funds.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do I record a partial payment on an invoice?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Show the total invoice amount, then add a line showing the deposit or partial amount already paid, and calculate the remaining balance due. This keeps records clear for both parties. Our free invoice generator handles partial payments automatically — just enter the amount paid and the balance due updates instantly.",
-        },
-      },
-    ],
   };
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/guides/freelance-invoice-template" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Breadcrumb */}

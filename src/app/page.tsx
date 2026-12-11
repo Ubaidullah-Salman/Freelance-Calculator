@@ -1,28 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
+import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Freelance Fee Calculator (2026) — Upwork & Fiverr Fees",
-  description:
-    "Instant take-home pay calculators for Upwork fees (0%–15%), Fiverr commission (20%), currency conversion, and freelance taxes.",
-  alternates: {
-    canonical: `${SITE_URL}/`,
-    languages: {
-      en: `${SITE_URL}/`,
-      "x-default": `${SITE_URL}/`,
-    },
-  },
-  openGraph: {
-    title: "Freelance Fee Calculator (2026) — Upwork & Fiverr Fees",
-    description:
-      "Instant take-home pay calculators for Upwork fees (0%–15%), Fiverr commission (20%), currency conversion, and freelance taxes.",
-    url: `${SITE_URL}/`,
-    type: "website",
-  },
-};
+export const metadata: Metadata = buildPageMetadata("/");
 
 const PLATFORM_TOOLS = [
   {
@@ -163,20 +144,38 @@ const FEATURED_GUIDES = [
 ];
 
 export default function HomePage() {
-  const websiteSchema = {
+  const homeJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "FreelanceCalc",
-    url: SITE_URL,
-    description:
-      "Simple, transparent take-home pay calculators for freelancers on Upwork, Fiverr, and global clients.",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "FreelanceCalc",
+        description:
+          "Simple, transparent take-home pay calculators for freelancers on Upwork, Fiverr, and global clients.",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "FreelanceCalc",
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512.png`,
+        },
+      },
+    ],
   };
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
 
       {/* Hero Section */}
