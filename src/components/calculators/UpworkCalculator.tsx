@@ -23,7 +23,8 @@ const COMMON_PRESETS = [
 const CURRENCY_LIST = Object.values(GLOBAL_FREELANCE_CURRENCIES);
 
 export default function UpworkCalculator() {
-  const [amount, setAmount] = useState("");
+  const [mode, setMode] = useState<"forward" | "reverse">("forward");
+  const [amount, setAmount] = useState("500");
   const [feeRate, setFeeRate] = useState<number>(10);
   const [isCustomFee, setIsCustomFee] = useState(false);
   const [customFeeStr, setCustomFeeStr] = useState("10");
@@ -45,11 +46,16 @@ export default function UpworkCalculator() {
 
   const effectiveFee = isCustomFee ? Math.min(15, Math.max(0, parseFloat(customFeeStr) || 0)) : feeRate;
 
+  const grossForCalc =
+    mode === "reverse" && isValidAmount
+      ? parsedAmount / (1 - effectiveFee / 100)
+      : parsedAmount;
+
   const result = isValidAmount
     ? calculateUpworkFee(
-        parsedAmount,
+        grossForCalc,
         effectiveFee,
-        parsedBonus,
+        mode === "forward" ? parsedBonus : 0,
         parsedExchangeRate,
         targetCurrency
       )
@@ -106,9 +112,35 @@ export default function UpworkCalculator() {
     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-stone-200">
       {/* Inputs Column */}
       <div className="space-y-6 md:pr-8">
+        {/* Calculation Mode Toggle */}
+        <div className="grid grid-cols-2 rounded-lg bg-stone-100 p-1 border border-stone-200/80">
+          <button
+            type="button"
+            onClick={() => setMode("forward")}
+            className={`rounded-md py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              mode === "forward"
+                ? "bg-white text-stone-900 shadow-xs"
+                : "text-stone-600 hover:text-stone-900"
+            }`}
+          >
+            Gross → Take-Home
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("reverse")}
+            className={`rounded-md py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              mode === "reverse"
+                ? "bg-white text-stone-900 shadow-xs"
+                : "text-stone-600 hover:text-stone-900"
+            }`}
+          >
+            Target Net → What to Bid
+          </button>
+        </div>
+
         <InputField
           id="upwork-amount"
-          label="How much are you charging?"
+          label={mode === "reverse" ? "How much do you want to keep?" : "How much are you charging?"}
           type="number"
           min="0"
           step="0.01"
@@ -117,7 +149,11 @@ export default function UpworkCalculator() {
           value={amount}
           onChange={handleAmountChange}
           error={error}
-          helpText="Gross contract or milestone amount in USD"
+          helpText={
+            mode === "reverse"
+              ? "Target net take-home payout in USD after Upwork's fee"
+              : "Gross contract or milestone amount in USD"
+          }
         />
 
         {/* Fee Rate Selector (0% - 15%) */}
@@ -290,8 +326,8 @@ export default function UpworkCalculator() {
       <div className="md:pl-8">
         {result ? (
           <ResultCard
-            highlightLabel="Your estimated payout"
-            highlightValue={formatUSD(result.netAmount)}
+            highlightLabel={mode === "reverse" ? "Recommended client bid (Gross)" : "Your estimated payout"}
+            highlightValue={mode === "reverse" ? formatUSD(result.grossAmount) : formatUSD(result.netAmount)}
             retainedPercent={retainedPercentStr}
             rows={[
               {

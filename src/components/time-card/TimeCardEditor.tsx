@@ -14,7 +14,6 @@ import {
   computeWorkedMinutes,
   formatMinutes,
   createSampleTimeCard,
-  generateTimeCardPdf,
   downloadTimeCardCsv,
 } from "./utils";
 
@@ -120,13 +119,14 @@ export function TimeCardEditor({
     }
   };
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
     setExportError("");
     try {
       if (!timeCardData.sessions || timeCardData.sessions.length === 0) {
         setExportError("Please add at least one work session before exporting.");
         return;
       }
+      const { generateTimeCardPdf } = await import("./pdf");
       const doc = generateTimeCardPdf(timeCardData, calculatedPreview, {
         includePayDetails: timeCardData.includePayDetails ?? true,
         includeSignatures: Boolean(timeCardData.includeSignatures),

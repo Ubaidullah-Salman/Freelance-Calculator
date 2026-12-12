@@ -9,10 +9,10 @@ import {
   sanitizeCsvField,
   generateTimeCardCsv,
   createSampleTimeCard,
-  generateTimeCardPdf,
   saveTimeCardToLocalStorage,
   loadTimeCardFromLocalStorage,
 } from "@/components/time-card/utils";
+import { generateTimeCardPdf } from "@/components/time-card/pdf";
 import type { TimeCardData, Session } from "@/components/time-card/types";
 
 describe("Time Card Calculations", () => {

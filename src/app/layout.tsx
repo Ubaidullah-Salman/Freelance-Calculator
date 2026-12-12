@@ -12,7 +12,7 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
-const SITE_URL = "https://www.freelancecalc.app";
+import { SITE_URL } from "@/lib/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -24,8 +24,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Freelance Fee Calculator — Upwork, Fiverr & Net Payouts",
-    template: "%s | FreelanceCalc",
+    default: "Freelance Fee Calculator — Upwork, Fiverr & Payouts",
+    template: "%s",
   },
   description:
     "Free calculators for freelancers: Upwork & Fiverr fee breakdowns, USD to local currency exchange, Pakistan freelancer tax, time card tracker, and professional invoice generator.",
@@ -52,10 +52,10 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: `${SITE_URL}/`,
+    canonical: SITE_URL,
     languages: {
-      en: `${SITE_URL}/`,
-      "x-default": `${SITE_URL}/`,
+      en: SITE_URL,
+      "x-default": SITE_URL,
     },
   },
   other: {
@@ -63,12 +63,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     siteName: "FreelanceCalc",
-    title: "FreelanceCalc — Free Financial Tools for Freelancers",
+    title: "Freelance Fee Calculator — Upwork, Fiverr & Payouts",
     description:
       "Calculate take-home pay, Upwork & Fiverr platform cuts, generate client invoices, and track work sessions with free browser-only tools.",
     type: "website",
     locale: "en_US",
-    url: `${SITE_URL}/`,
+    url: SITE_URL,
     images: [
       {
         url: "/og-image.png",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreelanceCalc — Free Financial Tools for Freelancers",
+    title: "Freelance Fee Calculator — Upwork, Fiverr & Payouts",
     description:
       "Accurate Upwork & Fiverr fee calculators, currency converters, time card tracker, and professional PDF invoice generator.",
     images: ["/og-image.png"],
@@ -95,42 +95,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebSite",
-                  "@id": `${SITE_URL}/#website`,
-                  "url": `${SITE_URL}/`,
-                  "name": "FreelanceCalc",
-                  "description": "Free online calculators, time card exporter, and invoice generator for freelancers.",
-                  "publisher": {
-                    "@id": `${SITE_URL}/#organization`,
-                  },
-                },
-                {
-                  "@type": "Organization",
-                  "@id": `${SITE_URL}/#organization`,
-                  "name": "FreelanceCalc",
-                  "url": `${SITE_URL}/`,
-                  "logo": {
-                    "@type": "ImageObject",
-                    "url": `${SITE_URL}/icon-512.png`,
-                  },
-                },
-              ],
-            }),
-          }}
-        />
-        <Script
-          id="adsense-script"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2344318084516150"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
+        {process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && (
+          <Script
+            id="adsense-script"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2344318084516150"
+            crossOrigin="anonymous"
+            strategy="lazyOnload"
+          />
+        )}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-0L07XBD601"
           strategy="lazyOnload"

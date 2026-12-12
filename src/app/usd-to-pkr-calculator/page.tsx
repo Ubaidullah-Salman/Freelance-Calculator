@@ -5,29 +5,11 @@ import RelatedLinks from "@/components/ui/RelatedLinks";
 import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
-import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { AdBanner } from "@/components/ads/AdSlot";
+import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Freelance Currency Converter — Real Bank Rates (USD/PKR)",
-  description:
-    "Convert USD earnings to PKR, INR, PHP, and EUR with actual bank buying rates. Includes weekly and annual payout projections.",
-  alternates: {
-    canonical: `${SITE_URL}/usd-to-pkr-calculator`,
-    languages: {
-      en: `${SITE_URL}/usd-to-pkr-calculator`,
-      "x-default": `${SITE_URL}/usd-to-pkr-calculator`,
-    },
-  },
-  openGraph: {
-    title: "Freelance Currency Converter — Real Bank Rates (USD/PKR)",
-    description:
-      "Convert USD earnings to PKR, INR, PHP, and EUR with actual bank buying rates. Includes weekly and annual payout projections.",
-    url: `${SITE_URL}/usd-to-pkr-calculator`,
-    type: "website",
-  },
-};
+export const metadata: Metadata = buildPageMetadata("/usd-to-pkr-calculator");
 
 const CURRENCY_FAQS = [
   {
@@ -50,6 +32,7 @@ const CURRENCY_FAQS = [
 export default function UsdPkrPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Currency Converter", path: "/usd-to-pkr-calculator" }]} />
       <WebApplicationSchema
         name="Freelance Multi-Currency Converter"
         description="Convert USD client payments into global local currencies (PKR, INR, PHP, EUR, GBP, CAD, AUD, BDT, NGN) with custom bank exchange rates."
@@ -84,11 +67,8 @@ export default function UsdPkrPage() {
         <AffiliateTip platform="currency" />
       </div>
 
-      {/* AdSense Rectangle */}
-      <section className="my-8" aria-label="Advertisement">
-        <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
-        <AdSlotRectangle slotName="0987654321" />
-      </section>
+      {/* AdSense Banner */}
+      <AdBanner slotName="0987654321" className="my-8" />
 
       {/* How it works */}
       <section

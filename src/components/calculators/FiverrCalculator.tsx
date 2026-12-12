@@ -26,7 +26,8 @@ const WITHDRAWAL_METHODS = Object.entries(FIVERR_WITHDRAWAL_OPTIONS) as [
 const CURRENCY_LIST = Object.values(GLOBAL_FREELANCE_CURRENCIES);
 
 export default function FiverrCalculator() {
-  const [orderAmount, setOrderAmount] = useState("");
+  const [mode, setMode] = useState<"forward" | "reverse">("forward");
+  const [orderAmount, setOrderAmount] = useState("500");
   const [method, setMethod] = useState<FiverrWithdrawalMethod>("payoneer");
 
   const [showExtras, setShowExtras] = useState(false);
@@ -48,12 +49,18 @@ export default function FiverrCalculator() {
   const parsedTip = showTip ? parseFloat(tipStr) || 0 : 0;
   const parsedExchangeRate = showCurrency ? parseFloat(exchangeRateStr) || 0 : undefined;
 
+  const withdrawalFee = FIVERR_WITHDRAWAL_OPTIONS[method]?.fee ?? 0;
+  const grossForCalc =
+    mode === "reverse" && isValidOrder
+      ? (parsedOrder + withdrawalFee) / 0.8
+      : parsedOrder;
+
   const result = isValidOrder
     ? calculateFiverrFee(
-        parsedOrder,
+        grossForCalc,
         method,
-        parsedExtras,
-        parsedTip,
+        mode === "forward" ? parsedExtras : 0,
+        mode === "forward" ? parsedTip : 0,
         parsedExchangeRate,
         targetCurrency
       )
@@ -108,18 +115,48 @@ export default function FiverrCalculator() {
     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-stone-200">
       {/* Inputs Column */}
       <div className="space-y-6 md:pr-8">
+        {/* Calculation Mode Toggle */}
+        <div className="grid grid-cols-2 rounded-lg bg-stone-100 p-1 border border-stone-200/80">
+          <button
+            type="button"
+            onClick={() => setMode("forward")}
+            className={`rounded-md py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              mode === "forward"
+                ? "bg-white text-stone-900 shadow-xs"
+                : "text-stone-600 hover:text-stone-900"
+            }`}
+          >
+            Gig Price → Take-Home
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("reverse")}
+            className={`rounded-md py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              mode === "reverse"
+                ? "bg-white text-stone-900 shadow-xs"
+                : "text-stone-600 hover:text-stone-900"
+            }`}
+          >
+            Target Net → What to Charge
+          </button>
+        </div>
+
         <InputField
           id="fiverr-amount"
-          label="Base order amount"
+          label={mode === "reverse" ? "Target take-home payout" : "Base order amount"}
           type="number"
           min="0"
           step="0.01"
-          placeholder="100"
+          placeholder="500"
           prefix="$"
           value={orderAmount}
           onChange={handleOrderChange}
           error={error}
-          helpText="Purchase amount of your base gig or custom offer in USD"
+          helpText={
+            mode === "reverse"
+              ? "Net USD you want to keep after Fiverr's 20% fee & withdrawal fee"
+              : "Purchase amount of your base gig or custom offer in USD"
+          }
         />
 
         {/* Standard Fee Banner */}
@@ -299,8 +336,8 @@ export default function FiverrCalculator() {
       <div className="md:pl-8">
         {result ? (
           <ResultCard
-            highlightLabel="Your estimated payout"
-            highlightValue={formatUSD(result.netAmount)}
+            highlightLabel={mode === "reverse" ? "Recommended gig price (Gross)" : "Your estimated payout"}
+            highlightValue={mode === "reverse" ? formatUSD(result.grossAmount) : formatUSD(result.netAmount)}
             retainedPercent={retainedPercentStr}
             rows={[
               {

@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
+import { AdBanner } from "@/components/ads/AdSlot";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import RelatedLinks from "@/components/ui/RelatedLinks";
-
-const SITE_URL = "https://www.freelancecalc.app";
+import { SITE_URL } from "@/lib/site";
 
 const InvoiceProvider = dynamic(
   () => import("@/components/invoice/InvoicePageClient").then((m) => m.InvoiceProvider),
@@ -77,47 +77,13 @@ export default function InvoiceGeneratorPage() {
     },
   ];
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Invoice Generator",
-        item: `${SITE_URL}/invoice-generator`,
-      },
-    ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Invoice Generator", path: "/invoice-generator" }]} />
       <WebApplicationSchema
         name="FreelanceCalc Invoice Generator"
         description="Free professional invoice generator for freelancers. Create PDF invoices with customizable branding, line items, discount, tax, and partial payments."
         url={`${SITE_URL}/invoice-generator`}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Breadcrumb */}
@@ -305,11 +271,8 @@ export default function InvoiceGeneratorPage() {
         </div>
       </section>
 
-      {/* AdSense Leaderboard */}
-      <section className="mb-8" aria-label="Advertisement">
-        <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
-        <AdSlotLeaderboard slotName="1234567890" />
-      </section>
+      {/* AdSense Banner */}
+      <AdBanner slotName="1234567890" className="mb-8" />
 
       {/* Privacy Notice */}
       <section className="rounded-xl border border-amber-200 bg-amber-50 p-4">

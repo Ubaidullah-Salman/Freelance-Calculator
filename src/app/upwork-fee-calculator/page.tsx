@@ -5,29 +5,11 @@ import RelatedLinks from "@/components/ui/RelatedLinks";
 import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
-import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { AdBanner } from "@/components/ads/AdSlot";
+import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Upwork Fee Calculator (2026) — Calculate Exact Take-Home",
-  description:
-    "Calculate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts.",
-  alternates: {
-    canonical: `${SITE_URL}/upwork-fee-calculator`,
-    languages: {
-      en: `${SITE_URL}/upwork-fee-calculator`,
-      "x-default": `${SITE_URL}/upwork-fee-calculator`,
-    },
-  },
-  openGraph: {
-    title: "Upwork Fee Calculator (2026) — Calculate Exact Take-Home",
-    description:
-      "Calculate your Upwork take-home pay under 0%–15% fee tiers. Covers 10% standard rate, 0% Direct Contracts, and real bank payouts.",
-    url: `${SITE_URL}/upwork-fee-calculator`,
-    type: "website",
-  },
-};
+export const metadata: Metadata = buildPageMetadata("/upwork-fee-calculator");
 
 const UPWORK_FAQS = [
   {
@@ -55,6 +37,7 @@ const UPWORK_FAQS = [
 export default function UpworkPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <BreadcrumbSchema items={[{ name: "Upwork Fee Calculator", path: "/upwork-fee-calculator" }]} />
       <WebApplicationSchema
         name="Upwork Fee Calculator"
         description="Calculate net freelance earnings after Upwork's 0% to 15% per-contract service fees, bonus deductions, and local currency conversion."
@@ -89,11 +72,8 @@ export default function UpworkPage() {
         <AffiliateTip platform="upwork" />
       </div>
 
-      {/* AdSense Rectangle */}
-      <section className="my-8" aria-label="Advertisement">
-        <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
-        <AdSlotRectangle slotName="0987654321" />
-      </section>
+      {/* AdSense Banner */}
+      <AdBanner slotName="0987654321" className="my-8" />
 
       {/* How it works */}
       <section

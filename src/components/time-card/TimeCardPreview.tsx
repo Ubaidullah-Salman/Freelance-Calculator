@@ -9,7 +9,6 @@ import {
   computeElapsedMinutes,
   formatMinutes,
   formatMoney,
-  generateTimeCardPdf,
   downloadTimeCardCsv,
 } from "./utils";
 
@@ -29,7 +28,7 @@ export function TimeCardPreview({
   const [isExportingCSV, setIsExportingCSV] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
     setErrorMessage("");
     setIsExportingPDF(true);
     try {
@@ -37,6 +36,7 @@ export function TimeCardPreview({
         setErrorMessage("Please enter at least one session to export.");
         return;
       }
+      const { generateTimeCardPdf } = await import("./pdf");
       const doc = generateTimeCardPdf(timeCardData, calculatedPreview, {
         includePayDetails: showPayDetails,
         includeSignatures: Boolean(timeCardData.includeSignatures),

@@ -1,26 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, SITE_URL, getCanonicalUrl } from "@/lib/site";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
-const SITE_URL = "https://www.freelancecalc.app";
-
-export const metadata: Metadata = {
-  title: "Freelancer Guides — Invoices, Time Tracking, Fees & Tax",
-  description:
-    "Free guides for freelancers: create professional invoices, track work hours, understand Upwork & Fiverr fees, convert currency, and calculate freelancer taxes.",
-  alternates: {
-    canonical: `${SITE_URL}/guides`,
-    languages: {
-      en: `${SITE_URL}/guides`,
-      "x-default": `${SITE_URL}/guides`,
-    },
-  },
-  openGraph: {
-    title: "Freelancer Guides — Invoices, Time Tracking, Fees & Tax",
-    description: "Free guides for freelancers: create professional invoices, track work hours, understand Upwork & Fiverr fees, convert currency, and calculate freelancer taxes.",
-    url: `${SITE_URL}/guides`,
-    type: "website",
-  },
-};
+export const metadata = buildPageMetadata("/guides");
 
 const GUIDES = [
   {
@@ -89,34 +71,12 @@ export default function GuidesIndex() {
     })),
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Guides",
-        item: `${SITE_URL}/guides`,
-      },
-    ],
-  };
-
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <BreadcrumbSchema path="/guides" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <nav className="mb-6 text-xs text-stone-500">
         <Link href="/" className="hover:text-stone-900">Home</Link>
