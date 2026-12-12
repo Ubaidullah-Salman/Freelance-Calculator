@@ -86,3 +86,21 @@ export function AdSlotVertical({ className = "", slotName = "1122334455" }: { cl
 export function AdSlotAuto({ className = "", slotName = "5566778899" }: { className?: string; slotName?: string }) {
   return <AdSlot slotName={slotName} format="auto" className={`ad-auto ${className}`} />;
 }
+
+export function AdBanner({
+  slotName = "1234567890",
+  className = "my-8",
+}: {
+  slotName?: string;
+  className?: string;
+}) {
+  if (!ADS_ENABLED) {
+    return null;
+  }
+  return (
+    <section className={className} aria-label="Advertisement">
+      <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
+      <AdSlotLeaderboard slotName={slotName} />
+    </section>
+  );
+}

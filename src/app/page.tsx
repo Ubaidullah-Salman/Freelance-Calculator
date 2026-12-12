@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
+import { AdBanner } from "@/components/ads/AdSlot";
 import { SITE_URL, buildPageMetadata } from "@/lib/site";
+import { PLATFORM_FEE_RATES, PAKISTAN_TAX_RATES } from "@/data/rates";
 
 export const metadata: Metadata = buildPageMetadata("/");
 
@@ -103,7 +104,7 @@ const TAX_TOOLS = [
     href: "/pakistan-freelancer-tax",
     badge: "🇵🇰 Pakistan",
     badgeColor: "bg-teal-50 text-teal-800 border-teal-200",
-    fee: "FBR Section 154A",
+    fee: "Tax Year 2027 • S. 154A",
     title: "Pakistan Freelancer Tax Calculator",
     subtitle: "Official export withholding tax for IT services and freelance remittances.",
     features: [
@@ -381,52 +382,71 @@ export default function HomePage() {
       </section>
 
       {/* AdSense Leaderboard */}
-      <section className="mb-8" aria-label="Advertisement">
-        <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
-        <AdSlotLeaderboard slotName="1234567890" />
-      </section>
+      <AdBanner slotName="1234567890" className="mb-8" />
 
-      {/* 3-Step Simple Guide */}
+      {/* Verified Methodology & Rate Schedule Table */}
       <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-xs">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-600">
-          How It Works
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-lg bg-stone-50 p-4 border border-stone-100">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
-              1
-            </span>
-            <h3 className="mt-2 text-sm font-semibold text-stone-900">
-              Enter Project Rate
-            </h3>
-            <p className="mt-1 text-xs text-stone-600 leading-relaxed">
-              Put your milestone budget or hourly billing amount.
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4">
+          <div>
+            <h2 className="text-base font-bold text-stone-900">
+              Verified Platform Fee &amp; Tax Schedules
+            </h2>
+            <p className="text-xs text-stone-600 mt-0.5">
+              Single source of truth methodology audited against official platform documentation.
             </p>
           </div>
+          <span className="text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+            Audited for 2026/2027
+          </span>
+        </div>
 
-          <div className="rounded-lg bg-stone-50 p-4 border border-stone-100">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
-              2
-            </span>
-            <h3 className="mt-2 text-sm font-semibold text-stone-900">
-              Select Fee & Rate
-            </h3>
-            <p className="mt-1 text-xs text-stone-600 leading-relaxed">
-              Deduct platform commission and enter your receiving bank exchange rate.
-            </p>
-          </div>
-
-          <div className="rounded-lg bg-stone-50 p-4 border border-stone-100">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-bold text-white">
-              3
-            </span>
-            <h3 className="mt-2 text-sm font-semibold text-stone-900">
-              See Exact Take-Home
-            </h3>
-            <p className="mt-1 text-xs text-stone-600 leading-relaxed">
-              Know exactly how much cash lands in your local bank account.
-            </p>
-          </div>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="border-b border-stone-200 bg-stone-50/70">
+                <th className="py-2.5 px-3 font-semibold text-stone-900">Platform / Law</th>
+                <th className="py-2.5 px-3 font-semibold text-stone-900">Rule &amp; Tier</th>
+                <th className="py-2.5 px-3 font-semibold text-stone-900">Effective Rate</th>
+                <th className="py-2.5 px-3 font-semibold text-stone-900">Official Source</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100 text-stone-700">
+              {PLATFORM_FEE_RATES.map((r) => (
+                <tr key={r.id} className="hover:bg-stone-50/50">
+                  <td className="py-2.5 px-3 font-medium text-stone-900">{r.platform}</td>
+                  <td className="py-2.5 px-3">{r.name}</td>
+                  <td className="py-2.5 px-3 font-bold text-stone-900">{r.rateDisplay}</td>
+                  <td className="py-2.5 px-3">
+                    <a
+                      href={r.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-700 hover:underline"
+                    >
+                      {r.sourceName} ↗
+                    </a>
+                  </td>
+                </tr>
+              ))}
+              {PAKISTAN_TAX_RATES.slice(0, 2).map((t) => (
+                <tr key={t.id} className="hover:bg-stone-50/50">
+                  <td className="py-2.5 px-3 font-medium text-stone-900">FBR Section 154A</td>
+                  <td className="py-2.5 px-3">{t.status}</td>
+                  <td className="py-2.5 px-3 font-bold text-teal-800">{t.rateDisplay}</td>
+                  <td className="py-2.5 px-3">
+                    <a
+                      href={t.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal-700 hover:underline"
+                    >
+                      {t.sourceName} ↗
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </main>

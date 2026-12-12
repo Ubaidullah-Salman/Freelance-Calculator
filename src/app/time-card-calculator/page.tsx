@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AdSlotLeaderboard } from "@/components/ads/AdSlot";
+import { AdBanner } from "@/components/ads/AdSlot";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import { FeatureCard } from "@/components/time-card/FeatureCard";
@@ -422,11 +422,8 @@ export default function TimeCardCalculatorPage() {
         </div>
       </section>
 
-      {/* AdSense Leaderboard */}
-      <section className="mb-8" aria-label="Advertisement">
-        <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
-        <AdSlotLeaderboard slotName="1234567890" />
-      </section>
+      {/* AdSense Banner */}
+      <AdBanner slotName="1234567890" className="mb-8" />
 
       {/* Privacy Notice */}
       <section className="rounded-xl border border-amber-200 bg-amber-50 p-4">

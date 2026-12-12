@@ -6,7 +6,7 @@ import FaqSection from "@/components/ui/FaqSection";
 import AffiliateTip from "@/components/ui/AffiliateTip";
 import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
-import { AdSlotRectangle } from "@/components/ads/AdSlot";
+import { AdBanner } from "@/components/ads/AdSlot";
 import { SITE_URL, buildPageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata("/usd-to-pkr-calculator");
@@ -67,11 +67,8 @@ export default function UsdPkrPage() {
         <AffiliateTip platform="currency" />
       </div>
 
-      {/* AdSense Rectangle */}
-      <section className="my-8" aria-label="Advertisement">
-        <div className="text-center text-xs text-stone-500 mb-1">Advertisement</div>
-        <AdSlotRectangle slotName="0987654321" />
-      </section>
+      {/* AdSense Banner */}
+      <AdBanner slotName="0987654321" className="my-8" />
 
       {/* How it works */}
       <section
