@@ -26,7 +26,7 @@ const WITHDRAWAL_METHODS = Object.entries(FIVERR_WITHDRAWAL_OPTIONS) as [
 const CURRENCY_LIST = Object.values(GLOBAL_FREELANCE_CURRENCIES);
 
 export default function FiverrCalculator() {
-  const [orderAmount, setOrderAmount] = useState("");
+  const [orderAmount, setOrderAmount] = useState("500");
   const [method, setMethod] = useState<FiverrWithdrawalMethod>("payoneer");
 
   const [showExtras, setShowExtras] = useState(false);

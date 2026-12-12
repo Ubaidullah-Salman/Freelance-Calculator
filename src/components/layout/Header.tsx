@@ -192,38 +192,38 @@ export default function Header() {
                 </svg>
               </button>
 
-              {calculatorsOpen && (
-                <div
-                  role="menu"
-                  aria-label="Freelance calculators"
-                  className="absolute left-0 top-full mt-2 w-64 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg z-50"
-                >
-                  {CALCULATOR_LINKS.map(({ href, label, tag, icon }) => {
-                    const isActive = pathname === href;
-                    return (
-                      <Link
-                        key={href}
-                        href={href}
-                        role="menuitem"
-                        onClick={() => setCalculatorsOpen(false)}
-                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors ${
-                          isActive
-                            ? "bg-emerald-50 text-emerald-900 font-semibold"
-                            : "text-stone-700 hover:bg-stone-50 hover:text-stone-950"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          {icon}
-                          <span>{label}</span>
-                        </span>
-                        <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-stone-600">
-                          {tag}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
+              <div
+                role="menu"
+                aria-label="Freelance calculators"
+                className={`absolute left-0 top-full mt-2 w-64 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg z-50 ${
+                  calculatorsOpen ? "block" : "hidden"
+                }`}
+              >
+                {CALCULATOR_LINKS.map(({ href, label, tag, icon }) => {
+                  const isActive = pathname === href;
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      role="menuitem"
+                      onClick={() => setCalculatorsOpen(false)}
+                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors ${
+                        isActive
+                          ? "bg-emerald-50 text-emerald-900 font-semibold"
+                          : "text-stone-700 hover:bg-stone-50 hover:text-stone-950"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        {icon}
+                        <span>{label}</span>
+                      </span>
+                      <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-stone-600">
+                        {tag}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
             </li>
 
             {PRIMARY_NAV_LINKS.map(({ href, label }) => {

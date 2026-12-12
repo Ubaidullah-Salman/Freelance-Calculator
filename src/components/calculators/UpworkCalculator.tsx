@@ -23,7 +23,7 @@ const COMMON_PRESETS = [
 const CURRENCY_LIST = Object.values(GLOBAL_FREELANCE_CURRENCIES);
 
 export default function UpworkCalculator() {
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState("500");
   const [feeRate, setFeeRate] = useState<number>(10);
   const [isCustomFee, setIsCustomFee] = useState(false);
   const [customFeeStr, setCustomFeeStr] = useState("10");

@@ -95,12 +95,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <Script
-          id="adsense-script"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2344318084516150"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
+        {process.env.NEXT_PUBLIC_ADS_ENABLED === "true" && (
+          <Script
+            id="adsense-script"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2344318084516150"
+            crossOrigin="anonymous"
+            strategy="lazyOnload"
+          />
+        )}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-0L07XBD601"
           strategy="lazyOnload"

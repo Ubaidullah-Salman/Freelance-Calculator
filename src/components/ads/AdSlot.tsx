@@ -10,6 +10,7 @@ interface AdSlotProps {
 }
 
 const AD_CLIENT = "ca-pub-2344318084516150";
+const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
 
 export function AdSlot({
   slotName,
@@ -20,7 +21,7 @@ export function AdSlot({
   const adRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!adRef.current) return;
+    if (!ADS_ENABLED || !adRef.current) return;
 
     const container = adRef.current;
     container.innerHTML = "";
@@ -49,6 +50,10 @@ export function AdSlot({
       container.innerHTML = "";
     };
   }, [slotName, format]);
+
+  if (!ADS_ENABLED) {
+    return null;
+  }
 
   return (
     <div

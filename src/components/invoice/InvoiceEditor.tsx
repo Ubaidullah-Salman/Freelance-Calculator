@@ -19,7 +19,6 @@ import {
   sanitizeFilename,
   generatePdfFilename,
 } from "@/lib/invoice";
-import { generateInvoicePdf } from "@/lib/invoice-pdf";
 
 type SectionKey = "freelancer" | "client" | "details" | "lineItems" | "totals" | "notes";
 
@@ -143,7 +142,7 @@ export default function InvoiceEditor({
     e.target.value = "";
   };
 
-  const handleDownload = useCallback(() => {
+  const handleDownload = useCallback(async () => {
     setDownloadError("");
     const errors = validateInvoice(invoice);
     if (errors.length > 0) {
@@ -162,6 +161,7 @@ export default function InvoiceEditor({
       return;
     }
     try {
+      const { generateInvoicePdf } = await import("@/lib/invoice-pdf");
       const doc = generateInvoicePdf(invoice, totals, paperSize);
       const filename = generatePdfFilename(invoice.invoiceNumber, invoice.client.name);
       doc.save(filename);
