@@ -27,8 +27,8 @@ export default function DisclaimerPage() {
           <p>
             All information, calculators, time card utilities, invoice templates, and guides published on{" "}
             <strong>FreelanceCalc</strong> (
-            <a href="https://www.freelancecalc.app/" className="text-emerald-700 underline">
-              https://www.freelancecalc.app/
+            <a href="https://www.freelancecalc.app" className="text-emerald-700 underline">
+              https://www.freelancecalc.app
             </a>
             ) are provided in good faith for general informational and educational planning purposes only. We make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, or completeness of any calculation or content on the site.
           </p>
